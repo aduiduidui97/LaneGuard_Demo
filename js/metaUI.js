@@ -5,12 +5,12 @@
 (function (global) {
   const ACT_GLYPHS = ["壱", "弐", "参", "肆", "伍", "终"];
   const STAGE_FEATURED_PORTRAITS = {
-    1: "assets/portraits/sayo.png",
-    2: "assets/portraits/yukine.png",
-    3: "assets/portraits/chika.png",
-    4: "assets/portraits/hitate.png",
-    5: "assets/portraits/ran.png",
-    6: "assets/portraits/boss_shuten.png",
+    1: "assets/portraits/sayo.webp",
+    2: "assets/portraits/yukine.webp",
+    3: "assets/portraits/chika.webp",
+    4: "assets/portraits/hitate.webp",
+    5: "assets/portraits/ran.webp",
+    6: "assets/portraits/boss_shuten.webp",
   };
   const STAGE_TACTICAL_TIPS = {
     1: "优先在后排部署「小夜」持续聚灵，中央金色地脉灵纹格可为「岚」提供 +25% 攻击力；点击场上式神可消耗灵力升至 2～3 阶。",
@@ -21,7 +21,7 @@
     6: "终章决战「鬼王·夜叉」自带 50% 减速抗性，半血时会开启妖盾并召唤百鬼狂暴，请善用局外满编练度与 3 阶构筑一举击溃！",
   };
 
-  // 好感度投喂专属喜爱语音与立绘中文气泡（音频缓存路径：assets/audio/feed/{unitId}_{like|delicious}.wav）
+  // 好感度投喂专属喜爱语音与立绘中文气泡（音频缓存路径：assets/audio/feed/{unitId}_{like|delicious}.mp3）
   const FEED_VOICE_BASE = "assets/audio/feed/";
   const FEED_VOICE_MOODS = ["like", "delicious"];
   const FEED_VOICE_LINES = {
@@ -2052,6 +2052,13 @@
     _enemyHoverHideTimer: null,
     _enemyPopoverBound: false,
 
+    _hydrateLazyImg(el) {
+      if (!el) return;
+      if (!el.getAttribute("src") && el.dataset && el.dataset.src) {
+        el.setAttribute("src", el.dataset.src);
+      }
+    },
+
     renderAll() {
       initTitleAndAmbience();
       this._ensureEnemyPopoverBindings();
@@ -2423,6 +2430,15 @@
       const titleScreen = document.getElementById("titleScreen");
       if (titleScreen) titleScreen.classList.add("fade-out");
       this.renderAll();
+      // 进入大厅后再空闲预热战斗精灵与战场底图，避免封面首屏抢占带宽
+      if (global.GameData && typeof global.GameData.preloadBattleImages === "function") {
+        const warmBattle = () => global.GameData.preloadBattleImages();
+        if (typeof global.requestIdleCallback === "function") {
+          global.requestIdleCallback(warmBattle, { timeout: 1500 });
+        } else {
+          setTimeout(warmBattle, 600);
+        }
+      }
       if (toastMsg && global.showToast) {
         global.showToast(toastMsg);
       }
@@ -2663,7 +2679,7 @@
 
       // 同步沿用小夜 VOICEVOX 声线播放引导语音，点击切换时自动停止
       if (global.SfxEngine && typeof global.SfxEngine.playVoiceUrl === "function") {
-        global.SfxEngine.playVoiceUrl("assets/audio/guide/sayo_intro.wav", {
+        global.SfxEngine.playVoiceUrl("assets/audio/guide/sayo_intro.mp3", {
           volume: 0.98,
           priority: 3,
           force: true,
@@ -2675,6 +2691,10 @@
       this._ensureNewbieGuideBindings();
       const overlay = document.getElementById("newbieGuideOverlay");
       if (!overlay) return;
+
+      // 按需加载两张教学图（仅在打开新手指南时才请求，绝不在封面首屏抢占带宽）
+      this._hydrateLazyImg(document.getElementById("guideImgLesson1"));
+      this._hydrateLazyImg(document.getElementById("guideImgLesson2"));
 
       const withIntro = options.withIntro !== false;
       const replayMode = !!options.replayMode;
@@ -2697,7 +2717,7 @@
 
       // 预加载小夜引导语音，消除 0.5s 后出场播音延迟
       if (withIntro && global.SfxEngine && typeof global.SfxEngine.preloadVoiceUrl === "function") {
-        global.SfxEngine.preloadVoiceUrl("assets/audio/guide/sayo_intro.wav");
+        global.SfxEngine.preloadVoiceUrl("assets/audio/guide/sayo_intro.mp3");
       }
 
       const startGuideNow = () => {
@@ -3017,10 +3037,10 @@
         if (lv.id === this.selectedLevelId) card.classList.add("selected");
         if (isLocked) card.classList.add("locked");
 
-        const stageImgPath = `./assets/stages/act0${lv.id}.png`;
+        const stageImgPath = `./assets/stages/act0${lv.id}.webp`;
         card.innerHTML = `
           <div class="level-card-bg" aria-hidden="true">
-            <img class="level-card-bg-img" src="${stageImgPath}" alt="" loading="lazy" />
+            <img class="level-card-bg-img" src="${stageImgPath}" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="level-card-scrim" aria-hidden="true"></div>
           <span class="level-act-glyph" aria-hidden="true">${ACT_GLYPHS[idx] || lv.id}</span>
@@ -3106,7 +3126,7 @@
           const e = global.GameData.getEnemy(eid);
           return `
             <button type="button" class="enemy-chip" data-enemy-id="${e.id}" aria-expanded="false" title="悬停或点击查看「${e.name}」详细数值">
-              <img src="${e.sprite}" alt="${e.name}" />
+              <img src="${e.sprite}" alt="${e.name}" loading="lazy" decoding="async" />
               <span>${e.name}</span>
               <i class="enemy-chip-info" aria-hidden="true">ⓘ</i>
             </button>
@@ -3115,10 +3135,10 @@
         .join("");
 
       const unlockCfg = lv.unlockUnit ? global.GameData.getUnit(lv.unlockUnit) : null;
-      const bgPortrait = STAGE_FEATURED_PORTRAITS[lv.id] || "assets/portraits/sayo.png";
+      const bgPortrait = STAGE_FEATURED_PORTRAITS[lv.id] || "assets/portraits/sayo.webp";
 
       detailEl.innerHTML = `
-        <img class="detail-bg-portrait is-breathing" src="${bgPortrait}" alt="" aria-hidden="true" />
+        <img class="detail-bg-portrait is-breathing" src="${bgPortrait}" alt="" loading="lazy" decoding="async" aria-hidden="true" />
         <div class="detail-content-top">
           <div class="detail-header">
             <span class="level-num">第 ${lv.id} 幕 · 共 ${lv.waves.length} 波次</span>
@@ -3202,7 +3222,15 @@
       }
     },
 
+    onEnterEndlessTab() {
+      this._hydrateLazyImg(document.getElementById("endlessBgImg"));
+    },
+
     renderEndless(st) {
+      const endlessTab = document.getElementById("tab-endless");
+      if (endlessTab && endlessTab.classList.contains("active")) {
+        this._hydrateLazyImg(document.getElementById("endlessBgImg"));
+      }
       const prof = st.profile;
       const unlocked = prof.endlessUnlocked || (prof.clearedLevels || []).includes(6);
       document.getElementById("endlessBestWave").textContent = `${prof.bestEndlessWave || 0} 波`;
@@ -3237,7 +3265,7 @@
             ].join(";");
             return `
               <div class="endless-yokai-unit ${slot.isBoss ? "is-boss" : ""}" style="${style}" title="${cfg.name} · ${cfg.desc}">
-                <img src="${cfg.sprite}" alt="${cfg.name}" />
+                <img src="${cfg.sprite}" alt="${cfg.name}" loading="lazy" decoding="async" />
                 <span class="endless-yokai-tag">${cfg.name}</span>
               </div>
             `;
@@ -3405,6 +3433,12 @@
       }, 1900);
     },
 
+    onEnterUnitsTab() {
+      if (this.selectedUnitId) {
+        this._preloadUnitFeedVoices(this.selectedUnitId);
+      }
+    },
+
     renderUnits(st) {
       const rosterEl = document.getElementById("unitRoster");
       const prof = st.profile;
@@ -3428,7 +3462,7 @@
           : `第 ${u.unlockLevel} 关收服解锁`;
 
         item.innerHTML = `
-          <img class="roster-avatar ${isAwakened ? "is-awakened" : ""}" src="${u.portrait}" alt="${u.name}" />
+          <img class="roster-avatar ${isAwakened ? "is-awakened" : ""}" src="${u.portrait}" alt="${u.name}" loading="lazy" decoding="async" />
           <div class="roster-info">
             <h4>${u.name} · ${u.roleLabel}</h4>
             <p>${starText}</p>
@@ -3486,13 +3520,13 @@
       setTimeout(() => layer.remove(), 1180);
     },
 
-    // 预加载当前式神的投喂喜爱/好吃 WAV 语音（纯后台缓存，不阻塞 UI）
+    // 预加载当前式神的投喂喜爱/好吃 MP3 语音（纯后台缓存，不阻塞 UI）
     _preloadUnitFeedVoices(unitId) {
       try {
         if (!unitId || !FEED_VOICE_LINES[unitId]) return;
         if (global.SfxEngine && typeof global.SfxEngine.preloadVoiceUrl === "function") {
           FEED_VOICE_MOODS.forEach((mood) => {
-            global.SfxEngine.preloadVoiceUrl(`${FEED_VOICE_BASE}${unitId}_${mood}.wav`);
+            global.SfxEngine.preloadVoiceUrl(`${FEED_VOICE_BASE}${unitId}_${mood}.mp3`);
           });
         }
       } catch {}
@@ -3508,7 +3542,7 @@
       const mood = FEED_VOICE_MOODS[idx % FEED_VOICE_MOODS.length];
       this._feedVoiceCycleMap[unitId] = (idx + 1) % FEED_VOICE_MOODS.length;
 
-      const audioUrl = `${FEED_VOICE_BASE}${unitId}_${mood}.wav`;
+      const audioUrl = `${FEED_VOICE_BASE}${unitId}_${mood}.mp3`;
       if (global.SfxEngine && typeof global.SfxEngine.playVoiceUrl === "function") {
         global.SfxEngine.playVoiceUrl(audioUrl, {
           volume: 1.0,
@@ -3675,12 +3709,12 @@
         <div class="shikigami-detail-bg ${isAwakened ? `is-awakened theme-${awakenCfg.theme}` : ""}" aria-hidden="true">
           ${isAwakened ? `<div class="awaken-bg-aura"></div><div class="awaken-bg-embers">${this._buildAwakenEmbersHtml(awakenCfg)}</div>` : ""}
         </div>
-        <img class="unit-detail-bg-portrait is-breathing ${isAwakened ? "is-awakened" : ""} ${useFallbackFilter ? "is-awaken-fallback" : ""}" src="${portraitSrc}" alt="" aria-hidden="true" />
+        <img class="unit-detail-bg-portrait is-breathing ${isAwakened ? "is-awakened" : ""} ${useFallbackFilter ? "is-awaken-fallback" : ""}" src="${portraitSrc}" alt="" loading="lazy" decoding="async" aria-hidden="true" />
         <div class="unit-detail-bg-scrim ${isAwakened ? "is-awakened" : ""}" aria-hidden="true"></div>
         <div class="unit-portrait-stage" id="unitPortraitStage">
           <div class="unit-portrait-frame ${isAwakened ? `is-awakened theme-${awakenCfg.theme}` : ""}" id="unitPortraitFrame" title="点击触发立绘弹性呼吸反馈">
             ${isAwakened ? `<div class="awaken-portrait-halo" aria-hidden="true"></div>` : ""}
-            <img class="is-breathing ${isAwakened ? "is-awakened" : ""} ${useFallbackFilter ? "is-awaken-fallback" : ""}" src="${portraitSrc}" alt="${cfg.name}" />
+            <img class="is-breathing ${isAwakened ? "is-awakened" : ""} ${useFallbackFilter ? "is-awaken-fallback" : ""}" src="${portraitSrc}" alt="${cfg.name}" loading="lazy" decoding="async" />
             <div class="unit-origin-badge ${isAwakened ? "is-awaken-plaque" : ""}">${isAwakened ? awakenCfg.badge : cfg.originTag || cfg.title}</div>
           </div>
         </div>
@@ -3690,7 +3724,7 @@
               <h2 style="font-family:var(--font-serif);font-size:22px;color:#fff6dc;letter-spacing:0.06em">${cfg.name} <span class="${isAwakened ? "unit-awaken-title" : ""}" style="${isAwakened ? "" : "font-size:13px;color:var(--gold)"}">${isAwakened ? awakenCfg.title : cfg.title}</span></h2>
               <p style="font-size:12px;color:var(--text-muted)">${unlocked ? `好感等级：Lv.${aff.level} / 10　星级：${isAwakened ? `<span class="detail-stars-awakened">★★★</span>` : "★".repeat(uState.star)}` : `尚未收服（推进至第 ${cfg.unlockLevel} 关剧情收服）`}</p>
             </div>
-            <img src="${cfg.sprite}" alt="战场精灵" class="${isAwakened ? "unit-chibi-awakened" : ""}" style="width:54px;height:54px;object-fit:contain;background:rgba(8,11,20,0.65);border-radius:2px;border:1px solid rgba(229,181,103,0.45);padding:3px" />
+            <img src="${cfg.sprite}" alt="战场精灵" loading="lazy" decoding="async" class="${isAwakened ? "unit-chibi-awakened" : ""}" style="width:54px;height:54px;object-fit:contain;background:rgba(8,11,20,0.65);border-radius:2px;border:1px solid rgba(229,181,103,0.45);padding:3px" />
           </div>
 
           <div class="unit-stat-grid">
@@ -3781,8 +3815,11 @@
         });
       });
 
-      // 后台静默预加载该式神的投喂喜爱/好吃 WAV 语音，确保点击投喂零延迟响应
-      this._preloadUnitFeedVoices(cfg.id);
+      // 仅在处于「式神养成」页签时后台静默预加载投喂 MP3 语音，避免首屏加载抢占带宽
+      const unitsTabEl = document.getElementById("tab-units");
+      if (unitsTabEl && unitsTabEl.classList.contains("active")) {
+        this._preloadUnitFeedVoices(cfg.id);
+      }
 
       // 点击成品料理卡片进行投喂（兜底校验：禁止投喂生食材，不消耗库存、不加好感）
       const feedDishToUnit = async (itemId) => {
@@ -3947,7 +3984,7 @@
       grid.innerHTML = enemies
         .map((e, idx) => {
           const isBoss = e.id === "boss_shuten" || (e.traits && e.traits.includes("boss"));
-          const sceneSrc = `./assets/codex/${e.id}.png`;
+          const sceneSrc = `./assets/codex/${e.id}.webp`;
           const fallbackGrad = CODEX_FALLBACK_GRADS[e.id] || CODEX_FALLBACK_GRADS.lantern_imp;
           const breatheDelay = `${-(idx * 0.7).toFixed(1)}s`;
           const cardStyle = `--codex-bg-grad:${fallbackGrad};--breathe-delay:${breatheDelay}`;
@@ -3956,13 +3993,13 @@
             <div class="codex-card ${isBoss ? "is-boss" : ""}" data-enemy-id="${e.id}" style="${cardStyle}" role="button" tabindex="0">
               <div class="codex-bg-layer" aria-hidden="true">
                 <div class="codex-bg-hover">
-                  <img class="codex-bg-scene is-breathing" src="${sceneSrc}" alt="" decoding="async" draggable="false" />
+                  <img class="codex-bg-scene is-breathing" src="${sceneSrc}" alt="" loading="lazy" decoding="async" draggable="false" />
                 </div>
               </div>
               <div class="codex-bg-scrim" aria-hidden="true"></div>
               <div class="codex-sprite-wrap">
                 <div class="codex-sprite-hover">
-                  <img class="codex-sprite is-breathing" src="${e.sprite}" alt="${e.name}" draggable="false" />
+                  <img class="codex-sprite is-breathing" src="${e.sprite}" alt="${e.name}" loading="lazy" decoding="async" draggable="false" />
                 </div>
               </div>
               <div class="codex-body">
@@ -4072,24 +4109,24 @@
     CUISINE_MASCOT_LINES: {
       welcome: {
         text: "欢迎来到商店。",
-        voiceUrl: "assets/voice/shop/welcome.wav",
+        voiceUrl: "assets/voice/shop/welcome.mp3",
       },
       clickPool: [
         {
           text: "主人想要买些什么？",
-          voiceUrl: "assets/voice/shop/click_1.wav",
+          voiceUrl: "assets/voice/shop/click_1.mp3",
         },
         {
           text: "今天的灵膳食材很新鲜哦，要多挑几样吗？",
-          voiceUrl: "assets/voice/shop/click_2.wav",
+          voiceUrl: "assets/voice/shop/click_2.mp3",
         },
         {
           text: "魂玉足够的话，也可以试试看『料理合成』呢～",
-          voiceUrl: "assets/voice/shop/click_3.wav",
+          voiceUrl: "assets/voice/shop/click_3.mp3",
         },
         {
           text: "买完好吃的别忘了送给各位式神，好感会涨得很快哦！",
-          voiceUrl: "assets/voice/shop/click_4.wav",
+          voiceUrl: "assets/voice/shop/click_4.mp3",
         },
       ],
       purchaseThanks: [],
@@ -4181,6 +4218,7 @@
     /** 进入或切换到「灵膳商店」时调用：显示看板娘并重置播报「欢迎来到商店。」 */
     onEnterCuisineTab() {
       this._bindCuisineControls();
+      this._hydrateLazyImg(document.getElementById("cuisineMascotImg"));
       this._preloadCuisineMascotVoices();
       const mascotEl = document.getElementById("cuisineMascot");
       if (mascotEl) {

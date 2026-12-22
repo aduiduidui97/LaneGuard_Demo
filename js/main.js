@@ -54,6 +54,10 @@
 
   function showDefeatSayoMascot() {
     stopDefeatSayoVoice();
+    const defeatImg = document.getElementById("defeatSayoImg");
+    if (defeatImg && !defeatImg.getAttribute("src") && defeatImg.dataset && defeatImg.dataset.src) {
+      defeatImg.setAttribute("src", defeatImg.dataset.src);
+    }
     const mascotEl = document.getElementById("defeatSayoMascot");
     const bubbleEl = document.getElementById("defeatSayoBubble");
     if (mascotEl) {
@@ -113,6 +117,12 @@
       } else if (tabName !== "cuisine" && typeof global.MetaUI.onLeaveCuisineTab === "function") {
         global.MetaUI.onLeaveCuisineTab();
       }
+      if (tabName === "endless" && typeof global.MetaUI.onEnterEndlessTab === "function") {
+        global.MetaUI.onEnterEndlessTab();
+      }
+      if (tabName === "units" && typeof global.MetaUI.onEnterUnitsTab === "function") {
+        global.MetaUI.onEnterUnitsTab();
+      }
     }
   }
 
@@ -134,7 +144,16 @@
     document.getElementById("resultModal").classList.add("hidden");
     document.getElementById("buffModal").classList.add("hidden");
 
-    const startCombat = () => {
+    const battleImagesReady =
+      global.GameData && typeof global.GameData.preloadBattleImages === "function"
+        ? global.GameData.preloadBattleImages()
+        : Promise.resolve();
+    if (global.SfxEngine && typeof global.SfxEngine.preloadVoiceUrl === "function") {
+      global.SfxEngine.preloadVoiceUrl(DEFEAT_SAYO_VOICE_URL);
+    }
+
+    const startCombat = async () => {
+      await battleImagesReady;
       engine.start({
         mode: config.mode,
         levelId: config.levelId,
@@ -376,9 +395,6 @@
           replayTip();
         }
       });
-    }
-    if (global.SfxEngine && typeof global.SfxEngine.preloadVoiceUrl === "function") {
-      global.SfxEngine.preloadVoiceUrl(DEFEAT_SAYO_VOICE_URL);
     }
 
     // QA 工具按钮

@@ -7,7 +7,7 @@
         {
           "scene": 1,
           "bg": "boundary",
-          "bgImage": "assets/bg/chapter1/第一幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第一幕背景图.webp",
           "speaker": "旁白",
           "title": "双界序章",
           "portraits": {},
@@ -17,7 +17,7 @@
         {
           "scene": 2,
           "bg": "school",
-          "bgImage": "assets/bg/chapter1/第二幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第二幕背景图.webp",
           "speaker": "旁白",
           "title": "现世日常",
           "portraits": {},
@@ -27,8 +27,8 @@
         {
           "scene": 3,
           "bg": "night_road",
-          "bgImage": "assets/bg/chapter1/第三幕背景图1.jpg",
-          "bgImageSecond": "assets/bg/chapter1/第三幕背景图2.jpg",
+          "bgImage": "assets/bg/chapter1/第三幕背景图1.webp",
+          "bgImageSecond": "assets/bg/chapter1/第三幕背景图2.webp",
           "bgSwitchDelayMs": 1200,
           "bgSecondEffect": "shake-light",
           "speaker": "旁白",
@@ -40,13 +40,13 @@
         {
           "scene": 4,
           "bg": "night_road",
-          "bgImage": "assets/bg/chapter1/第四幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第四幕背景图.webp",
           "effect": "crimson-flash-shake",
           "speaker": "绯盾",
           "title": "重盾姬武士 · 危急救场",
           "portraits": {
             "left": {
-              "src": "assets/portraits/hitate.png",
+              "src": "assets/portraits/hitate.webp",
               "anim": "slam-in"
             }
           },
@@ -56,12 +56,12 @@
         {
           "scene": 5,
           "bg": "night_road",
-          "bgImage": "assets/bg/chapter1/第五幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第五幕背景图.webp",
           "speaker": "绯盾",
           "title": "重盾姬武士 · 托付真相",
           "portraits": {
             "left": {
-              "src": "assets/portraits/hitate.png"
+              "src": "assets/portraits/hitate.webp"
             }
           },
           "text": "老主人原本打算等你年满十八岁再告知真相：你的家族世代皆是镇守两界通道的『守界传人』。临终前，他将誓契印记留给了你……现在的你，就是新一任的守界人。",
@@ -70,17 +70,17 @@
         {
           "scene": 6,
           "bg": "night_road",
-          "bgImage": "assets/bg/chapter1/第六幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第六幕背景图.webp",
           "aura": "gold",
           "speaker": "小夜",
           "title": "本命式神 · 觉醒",
           "portraits": {
             "left": {
-              "src": "assets/portraits/hitate.png",
+              "src": "assets/portraits/hitate.webp",
               "dim": true
             },
             "right": {
-              "src": "assets/portraits/sayo.png",
+              "src": "assets/portraits/sayo.webp",
               "anim": "pop"
             }
           },
@@ -90,17 +90,17 @@
         {
           "scene": 7,
           "bg": "night_road",
-          "bgImage": "assets/bg/chapter1/第七幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第七幕背景图.webp",
           "aura": "gold",
           "speaker": "绯盾",
           "title": "重盾姬武士 · 破律惊愕",
           "portraits": {
             "left": {
-              "src": "assets/portraits/hitate.png",
+              "src": "assets/portraits/hitate.webp",
               "anim": "jolt"
             },
             "right": {
-              "src": "assets/portraits/sayo.png",
+              "src": "assets/portraits/sayo.webp",
               "dim": true
             }
           },
@@ -110,13 +110,13 @@
         {
           "scene": 8,
           "bg": "night_road",
-          "bgImage": "assets/bg/chapter1/第八幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第八幕背景图.webp",
           "effect": "shake-light",
           "speaker": "绯盾",
           "title": "重盾姬武士 · 树梢异动",
           "portraits": {
             "left": {
-              "src": "assets/portraits/hitate.png",
+              "src": "assets/portraits/hitate.webp",
               "anim": "jolt"
             }
           },
@@ -126,16 +126,16 @@
         {
           "scene": 9,
           "bg": "night_road",
-          "bgImage": "assets/bg/chapter1/第九幕背景图.jpg",
+          "bgImage": "assets/bg/chapter1/第九幕背景图.webp",
           "speaker": "岚",
           "title": "疾风弓姬 · 降临参战",
           "portraits": {
             "left": {
-              "src": "assets/portraits/hitate.png",
+              "src": "assets/portraits/hitate.webp",
               "dim": true
             },
             "right": {
-              "src": "assets/portraits/ran.png",
+              "src": "assets/portraits/ran.webp",
               "anim": "dash-in"
             }
           },
@@ -145,19 +145,19 @@
       ],
       "post": [
         {
-          "bgImage": "assets/bg/chapter1/后一背景图.jpg",
+          "bgImage": "assets/bg/chapter1/后一背景图.webp",
           "speaker": "绯盾",
           "title": "重盾姬武士",
-          "portrait": "assets/portraits/hitate.png",
+          "portrait": "assets/portraits/hitate.webp",
           "side": "left",
           "text": "同时驱使三位式神竟然游刃有余……老爷子，你的孙子或许真的拥有「无限收服式神」的禁忌体质。",
           "voice": "assets/voice/story/ch1_post_01.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter1/后二背景图.jpg",
+          "bgImage": "assets/bg/chapter1/后二背景图.webp",
           "speaker": "小夜",
           "title": "灵源巫女",
-          "portrait": "assets/portraits/sayo.png",
+          "portrait": "assets/portraits/sayo.webp",
           "side": "left",
           "text": "击退妖群获得了「魂玉」！回到「式神养成」界面，就可以用魂玉永久提升大家的等级与星级哦！",
           "voice": "assets/voice/story/ch1_post_02.mp3"
@@ -167,28 +167,28 @@
     "2": {
       "pre": [
         {
-          "bgImage": "assets/bg/chapter2/第一幕.jpg",
+          "bgImage": "assets/bg/chapter2/第一幕.webp",
           "speaker": "岚",
           "title": "疾风弓姬",
-          "portrait": "assets/portraits/ran.png",
+          "portrait": "assets/portraits/ran.webp",
           "side": "left",
           "text": "喂，情况不妙！通道裂隙比昨晚更大了，冲过来的是速度超快的「疾风镰鼬」，首击咬得可狠了！",
           "voice": "assets/voice/story/ch2_pre_01.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter2/第二幕.jpg",
+          "bgImage": "assets/bg/chapter2/第二幕.webp",
           "speaker": "雪音",
           "title": "寒霜雪女",
-          "portrait": "assets/portraits/yukine.png",
+          "portrait": "assets/portraits/yukine.webp",
           "side": "right",
           "text": "真是吵闹的夜风呢……少年，你的灵力容器大得令人惊讶。若能收服我缔结灵契，我的寒霜便替你冻结这群吵闹的镰鼬。",
           "voice": "assets/voice/story/ch2_pre_02.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter2/第三幕.jpg",
+          "bgImage": "assets/bg/chapter2/第三幕.webp",
           "speaker": "小夜",
           "title": "灵源巫女",
-          "portrait": "assets/portraits/sayo.png",
+          "portrait": "assets/portraits/sayo.webp",
           "side": "left",
           "text": "成功收服第四位式神【寒霜雪女 · 雪音】！无限契约的力量真的存在！用雪音减速控场，配合绯盾拦截它们吧！",
           "voice": "assets/voice/story/ch2_pre_03.mp3"
@@ -196,10 +196,10 @@
       ],
       "post": [
         {
-          "bgImage": "assets/bg/chapter2/后一.jpg",
+          "bgImage": "assets/bg/chapter2/后一.webp",
           "speaker": "雪音",
           "title": "寒霜雪女",
-          "portrait": "assets/portraits/yukine.png",
+          "portrait": "assets/portraits/yukine.webp",
           "side": "left",
           "text": "这批镰鼬并不像迷路的孤魂……灵界深处正在酝酿某种异常躁动，恐怕老守界人离世的消息已经传开。",
           "voice": "assets/voice/story/ch2_post_01.mp3"
@@ -209,28 +209,28 @@
     "3": {
       "pre": [
         {
-          "bgImage": "assets/bg/chapter3/第一幕.jpg",
+          "bgImage": "assets/bg/chapter3/第一幕.webp",
           "speaker": "岚",
           "title": "疾风弓姬",
-          "portrait": "assets/portraits/ran.png",
+          "portrait": "assets/portraits/ran.webp",
           "side": "left",
           "text": "切，什么硬壳子！我的风箭射在这些「玄铁盾妖」身上全被弹飞了，伤害几乎都在刮痧！",
           "voice": "assets/voice/story/ch3_pre_01.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter3/第二幕.jpg",
+          "bgImage": "assets/bg/chapter3/第二幕.webp",
           "speaker": "炽华",
           "title": "爆炎火灵",
-          "portrait": "assets/portraits/chika.png",
+          "portrait": "assets/portraits/chika.webp",
           "side": "right",
           "text": "哈哈哈哈！细箭戳铁甲怎么够劲！听说这儿有个能无限签式神的十六岁守界人？算我一个，本小姐最爱轰碎铁壳子了！",
           "voice": "assets/voice/story/ch3_pre_02.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter3/第二幕.jpg",
+          "bgImage": "assets/bg/chapter3/第二幕.webp",
           "speaker": "绯盾",
           "title": "重盾姬武士",
-          "portrait": "assets/portraits/hitate.png",
+          "portrait": "assets/portraits/hitate.webp",
           "side": "left",
           "text": "成功收服【爆炎火灵 · 炽华】！她的范围爆炎自带破甲效果，也可以将主力输出在局内升至 2～3 阶强行破防！",
           "voice": "assets/voice/story/ch3_pre_03.mp3"
@@ -238,10 +238,10 @@
       ],
       "post": [
         {
-          "bgImage": "assets/bg/chapter3/后一.jpg",
+          "bgImage": "assets/bg/chapter3/后一.webp",
           "speaker": "炽华",
           "title": "爆炎火灵",
-          "portrait": "assets/portraits/chika.png",
+          "portrait": "assets/portraits/chika.webp",
           "side": "left",
           "text": "痛快！不过这群重甲妖兵明显排过军阵……通道深处亮起一片诡异的紫色狐火，暴风雨要来了！",
           "voice": "assets/voice/story/ch3_post_01.mp3"
@@ -251,28 +251,28 @@
     "4": {
       "pre": [
         {
-          "bgImage": "assets/bg/chapter4/第一幕.jpg",
+          "bgImage": "assets/bg/chapter4/第一幕.webp",
           "speaker": "雪音",
           "title": "寒霜雪女",
-          "portrait": "assets/portraits/yukine.png",
+          "portrait": "assets/portraits/yukine.webp",
           "side": "left",
           "text": "留神，「妖狐术士」会在半路停步，隔空释放妖火弹打击我们同路最前排的单位。",
           "voice": "assets/voice/story/ch4_pre_01.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter4/第一幕.jpg",
+          "bgImage": "assets/bg/chapter4/第一幕.webp",
           "speaker": "绯盾",
           "title": "重盾姬武士",
-          "portrait": "assets/portraits/hitate.png",
+          "portrait": "assets/portraits/hitate.webp",
           "side": "left",
           "text": "将产费的小夜与远程姐妹安置在后排，由我站在前排承接所有妖火！绝不能让防线崩口！",
           "voice": "assets/voice/story/ch4_pre_02.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter4/第一幕.jpg",
+          "bgImage": "assets/bg/chapter4/第一幕.webp",
           "speaker": "鬼王·夜叉",
           "title": "来自灵界的低语",
-          "portrait": "assets/portraits/boss_shuten.png",
+          "portrait": "assets/portraits/boss_shuten.webp",
           "side": "right",
           "text": "桀桀桀……守了半世纪通道的老头终于病死了么？就凭一个刚满十六岁的毛头小子，也想拦住即将席卷现世的灵界大暴乱？",
           "voice": "assets/voice/story/ch4_pre_03.mp3"
@@ -282,7 +282,7 @@
         {
           "speaker": "小夜",
           "title": "灵源巫女",
-          "portrait": "assets/portraits/sayo.png",
+          "portrait": "assets/portraits/sayo.webp",
           "side": "left",
           "text": "果然是灵界深处的「鬼王」趁爷爷离世发动了灵界暴乱……守界人大人，无论来多少百鬼，我们都会陪你守住现世！",
           "voice": "assets/voice/story/ch4_post_01.mp3"
@@ -292,19 +292,19 @@
     "5": {
       "pre": [
         {
-          "bgImage": "assets/bg/chapter5/第一幕.jpg",
+          "bgImage": "assets/bg/chapter5/第一幕.webp",
           "speaker": "炽华",
           "title": "爆炎火灵",
-          "portrait": "assets/portraits/chika.png",
+          "portrait": "assets/portraits/chika.webp",
           "side": "left",
           "text": "灵界暴乱彻底爆发了！这些黑影「影傀儡」打碎一个竟然还会分裂成两只高速小影灵！",
           "voice": "assets/voice/story/ch5_pre_01.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter5/第二幕.jpg",
+          "bgImage": "assets/bg/chapter5/第二幕.webp",
           "speaker": "小夜",
           "title": "灵源巫女",
-          "portrait": "assets/portraits/sayo.png",
+          "portrait": "assets/portraits/sayo.webp",
           "side": "left",
           "text": "我已借你的无限灵源点亮了神社外苑整排「地脉灵纹格」（攻击 +25%）！让炽华和雪音站上去升到高阶，把影潮一口气轰个干净！",
           "voice": "assets/voice/story/ch5_pre_02.mp3"
@@ -312,10 +312,10 @@
       ],
       "post": [
         {
-          "bgImage": "assets/bg/chapter5/后一.jpg",
+          "bgImage": "assets/bg/chapter5/后一.webp",
           "speaker": "绯盾",
           "title": "重盾姬武士",
-          "portrait": "assets/portraits/hitate.png",
+          "portrait": "assets/portraits/hitate.webp",
           "side": "left",
           "text": "好默契的配合……你已经不再是需要我单枪匹马护在身后的少年了。鸟居外只剩那道最狂暴的妖气——准备迎战鬼王！",
           "voice": "assets/voice/story/ch5_post_01.mp3"
@@ -325,28 +325,28 @@
     "6": {
       "pre": [
         {
-          "bgImage": "assets/bg/chapter6/第一幕.jpg",
+          "bgImage": "assets/bg/chapter6/第一幕.webp",
           "speaker": "鬼王·夜叉",
           "title": "灵界暴乱之主",
-          "portrait": "assets/portraits/boss_shuten.png",
+          "portrait": "assets/portraits/boss_shuten.webp",
           "side": "right",
           "text": "老守界人已死，通道再无屏障！人类一人仅限一式神，你拿什么挡我百鬼夜行的大军？！",
           "voice": "assets/voice/story/ch6_pre_01.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter6/第二幕.jpg",
+          "bgImage": "assets/bg/chapter6/第二幕.webp",
           "speaker": "绯盾",
           "title": "重盾姬武士",
-          "portrait": "assets/portraits/hitate.png",
+          "portrait": "assets/portraits/hitate.webp",
           "side": "left",
           "text": "你算错了一件事，鬼王！少主早已打破千年铁律，此刻站在你面前的，是他一路亲手收服并培养的式神军团！",
           "voice": "assets/voice/story/ch6_pre_02.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter6/第三幕.jpg",
+          "bgImage": "assets/bg/chapter6/第三幕.webp",
           "speaker": "小夜",
           "title": "灵源巫女",
-          "portrait": "assets/portraits/sayo.png",
+          "portrait": "assets/portraits/sayo.webp",
           "side": "left",
           "text": "注意！鬼王带有减速抗性，血量降到 50% 时还会开启护盾并召唤妖群狂暴！全员听令——为了爷爷的嘱托，为了现世的黎明，出击！",
           "voice": "assets/voice/story/ch6_pre_03.mp3"
@@ -354,28 +354,28 @@
       ],
       "post": [
         {
-          "bgImage": "assets/bg/chapter6/后一.jpg",
+          "bgImage": "assets/bg/chapter6/后一.webp",
           "speaker": "鬼王·夜叉",
           "title": "灵界暴乱之主",
-          "portrait": "assets/portraits/boss_shuten.png",
+          "portrait": "assets/portraits/boss_shuten.webp",
           "side": "right",
           "text": "不可能……竟真的有人能承载复数式神的羁绊之力……老头子，你留下了一个比你更可怕的继承人啊……",
           "voice": "assets/voice/story/ch6_post_01.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter6/后二.jpg",
+          "bgImage": "assets/bg/chapter6/后二.webp",
           "speaker": "绯盾",
           "title": "重盾姬武士",
-          "portrait": "assets/portraits/hitate.png",
+          "portrait": "assets/portraits/hitate.webp",
           "side": "left",
           "text": "鬼王溃退，灵界通道重新封印稳固！老爷子在天之灵一定非常欣慰——从今夜起，你就是独当一面的新任守界传人！",
           "voice": "assets/voice/story/ch6_post_02.mp3"
         },
         {
-          "bgImage": "assets/bg/chapter6/后三.jpg",
+          "bgImage": "assets/bg/chapter6/后三.webp",
           "speaker": "小夜",
           "title": "灵源巫女",
-          "portrait": "assets/portraits/sayo.png",
+          "portrait": "assets/portraits/sayo.webp",
           "side": "left",
           "text": "恭喜通关主线！同时【🔥无尽百鬼夜行】无限关卡模式已全面开启，快带着满编式神去冲击最高波次排行榜吧！",
           "voice": "assets/voice/story/ch6_post_03.mp3"

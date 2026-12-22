@@ -11,6 +11,7 @@
     enemiesMap: {},
     levelsMap: {},
     images: {},
+    _battleImagesPromise: null,
 
     async loadAll() {
       const [uRes, eRes, lRes, sRes] = await Promise.all([
@@ -32,24 +33,29 @@
 
       this.levelsMap = {};
       this.levelsCfg.levels.forEach((lv) => (this.levelsMap[lv.id] = lv));
-
-      await this.preloadImages();
     },
 
-    preloadImages() {
-      const urls = new Set(["assets/bg/shrine_night.png"]);
-      this.unitsCfg.units.forEach((u) => {
-        if (u.portrait) urls.add(u.portrait);
-        if (u.sprite) urls.add(u.sprite);
-      });
-      this.enemiesCfg.enemies.forEach((e) => {
-        if (e.sprite) urls.add(e.sprite);
-        if (e.portrait) urls.add(e.portrait);
-      });
+    preloadBattleImages() {
+      if (this._battleImagesPromise) return this._battleImagesPromise;
+      const urls = new Set(["assets/bg/shrine_night.webp"]);
+      if (this.unitsCfg && Array.isArray(this.unitsCfg.units)) {
+        this.unitsCfg.units.forEach((u) => {
+          if (u.sprite) urls.add(u.sprite);
+        });
+      }
+      if (this.enemiesCfg && Array.isArray(this.enemiesCfg.enemies)) {
+        this.enemiesCfg.enemies.forEach((e) => {
+          if (e.sprite) urls.add(e.sprite);
+        });
+      }
 
       const tasks = Array.from(urls).map(
         (src) =>
           new Promise((resolve) => {
+            if (this.images[src]) {
+              resolve();
+              return;
+            }
             const img = new Image();
             img.onload = () => {
               this.images[src] = img;
@@ -62,7 +68,12 @@
             img.src = src;
           })
       );
-      return Promise.all(tasks);
+      this._battleImagesPromise = Promise.all(tasks);
+      return this._battleImagesPromise;
+    },
+
+    preloadImages() {
+      return this.preloadBattleImages();
     },
 
     getUnit(id) {

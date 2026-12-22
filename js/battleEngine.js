@@ -4059,7 +4059,7 @@
       }
 
       // 1. 神社夜色背景
-      const bgImg = global.GameData.images["assets/bg/shrine_night.png"];
+      const bgImg = global.GameData.images["assets/bg/shrine_night.webp"];
       if (bgImg) {
         ctx.drawImage(bgImg, 0, 0, CANVAS_W, CANVAS_H);
         ctx.fillStyle = "rgba(8, 11, 24, 0.34)";

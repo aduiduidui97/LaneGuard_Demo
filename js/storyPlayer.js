@@ -275,7 +275,7 @@
         return;
       }
 
-      const isCutout = !!cfg.transparent || /protagonist\.png$/i.test(cfg.src);
+      const isCutout = !!cfg.transparent || /protagonist\.(?:png|webp)$/i.test(cfg.src);
       if (isCutout) imgEl.classList.add("is-cutout");
       imgEl.classList.add(cfg.dim ? "is-dimmed" : "is-active");
 

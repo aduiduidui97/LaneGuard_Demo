@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>界守百鬼录 · 双界策略塔防与式神养成</title>
-  <link rel="stylesheet" href="css/style.css?v=16" />
+  <link rel="stylesheet" href="css/style.css?v=17" />
 </head>
 <body>
   <!-- 全局暗夜氛围层：玄青渐变底 + 微弱神社暗景 + 暗角 + 纯 CSS 灵力萤火虫粒子 -->
@@ -18,9 +18,9 @@
     <div class="title-cover-art" data-cover-slot="./assets/cover.png" aria-hidden="true"></div>
     <div class="title-eclipse-moon" aria-hidden="true"></div>
     <div class="title-character-silhouettes" aria-hidden="true">
-      <img class="title-hero-art left" src="assets/portraits/hitate.png" alt="" />
-      <img class="title-hero-art center" src="assets/portraits/sayo.png" alt="" />
-      <img class="title-hero-art right" src="assets/portraits/yukine.png" alt="" />
+      <img class="title-hero-art left" src="assets/portraits/hitate.webp" alt="" decoding="async" />
+      <img class="title-hero-art center" src="assets/portraits/sayo.webp" alt="" fetchpriority="high" decoding="async" />
+      <img class="title-hero-art right" src="assets/portraits/yukine.webp" alt="" decoding="async" />
     </div>
     <div class="title-vignette" aria-hidden="true"></div>
 
@@ -166,8 +166,10 @@
       <div class="guide-sayo-stage">
         <img
           class="guide-sayo-portrait"
-          src="assets/portraits/sayo.png"
+          src="assets/portraits/sayo.webp"
           alt="小夜"
+          loading="lazy"
+          decoding="async"
           draggable="false"
         />
         <div id="guideSayoBox" class="story-box guide-sayo-box" role="button" tabindex="0" aria-label="点击查看新手指南">
@@ -198,15 +200,19 @@
         <img
           id="guideImgLesson1"
           class="guide-slide is-active"
-          src="assets/guide/guide_lesson1.png?v=2"
+          data-src="assets/guide/guide_lesson1.webp?v=2"
           alt="第1课：如何部署式神与运用灵力"
+          loading="lazy"
+          decoding="async"
           draggable="false"
         />
         <img
           id="guideImgLesson2"
           class="guide-slide"
-          src="assets/guide/guide_lesson2.png"
+          data-src="assets/guide/guide_lesson2.webp"
           alt="第2课：式神好感度养成与灵膳商店"
+          loading="lazy"
+          decoding="async"
           draggable="false"
         />
         <button
@@ -347,7 +353,7 @@
           <div class="endless-hero-info">
             <!-- 左侧主面板氛围背景插图层（预留 ./assets/endless_bg.png，未加载时优雅降级无破图） -->
             <div class="endless-bg-layer" aria-hidden="true">
-              <img id="endlessBgImg" class="endless-bg-img" src="./assets/endless_bg.png" alt="" />
+              <img id="endlessBgImg" class="endless-bg-img" data-src="./assets/endless_bg.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="endless-bg-scrim" aria-hidden="true"></div>
 
@@ -493,8 +499,10 @@
             <img
               id="cuisineMascotImg"
               class="cuisine-mascot-img"
-              src="assets/portraits/sayo_shop_cutout.png?v=1"
+              data-src="assets/portraits/sayo_shop_cutout.webp?v=1"
               alt="小夜"
+              loading="lazy"
+              decoding="async"
               draggable="false"
             />
           </div>
@@ -643,8 +651,8 @@
           <div class="story-bg-vignette" aria-hidden="true"></div>
           <div class="story-aura-layer" id="storyAuraLayer" aria-hidden="true"></div>
           <div class="story-flash-layer" id="storyFlashLayer" aria-hidden="true"></div>
-          <img id="storyPortraitLeft" class="story-portrait left hidden" alt="左侧立绘" />
-          <img id="storyPortraitRight" class="story-portrait right hidden" alt="右侧立绘" />
+          <img id="storyPortraitLeft" class="story-portrait left hidden" alt="左侧立绘" decoding="async" />
+          <img id="storyPortraitRight" class="story-portrait right hidden" alt="右侧立绘" decoding="async" />
           <button class="btn btn-sm btn-ghost story-skip-btn" id="btnStorySkip">跳过剧情 ⏭</button>
         </div>
         <div class="story-box" id="storyBox">
@@ -744,8 +752,10 @@
               <img
                 id="defeatSayoImg"
                 class="cuisine-mascot-img defeat-sayo-img"
-                src="assets/portraits/sayo_shop_cutout.png?v=1"
+                data-src="assets/portraits/sayo_shop_cutout.webp?v=1"
                 alt="小夜"
+                loading="lazy"
+                decoding="async"
                 draggable="false"
               />
             </div>

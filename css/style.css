@@ -73,7 +73,7 @@ code {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../assets/bg/shrine_night.png") center / cover no-repeat;
+  background: url("../assets/bg/shrine_night.webp") center / cover no-repeat;
   opacity: 0.14;
   filter: saturate(0.85) contrast(1.08);
 }
@@ -156,7 +156,7 @@ code {
   inset: 0;
   background-image:
     /* url("../assets/cover.png"), */
-    url("../assets/bg/shrine_night.png");
+    url("../assets/bg/shrine_night.webp");
   background-position: center;
   background-size: cover;
   opacity: 0.42;
