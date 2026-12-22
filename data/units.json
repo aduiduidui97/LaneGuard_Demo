@@ -1,0 +1,178 @@
+{
+  "formulaNote": "局外等级系数 = 1 + (level - 1) * growthPerLevel；局外升星解锁被动；局内升阶(1~3阶)直接乘算当前局内属性。",
+  "upgradeCosts": {
+    "levelBaseSoul": 30,
+    "levelStepSoul": 25,
+    "starSoul": {
+      "2": 120,
+      "3": 260
+    }
+  },
+  "units": [
+    {
+      "id": "sayo",
+      "name": "小夜",
+      "title": "本命灵源巫女",
+      "originTag": "主角体内觉醒 · 聚灵供能",
+      "role": "producer",
+      "roleLabel": "产费",
+      "color": "#f59e0b",
+      "portrait": "assets/portraits/sayo.png",
+      "sprite": "assets/sprites/sayo_chibi.png",
+      "unlockLevel": 1,
+      "cost": 50,
+      "cooldown": 5.5,
+      "baseHp": 160,
+      "baseAtk": 0,
+      "armor": 0,
+      "atkInterval": 6.5,
+      "energyProduce": 25,
+      "range": 0,
+      "hpGrowth": 0.09,
+      "atkGrowth": 0.0,
+      "energyGrowth": 2,
+      "tiers": [
+        { "tier": 1, "upgradeCost": 0, "hpMult": 1.0, "atkMult": 1.0, "energyMult": 1.0, "desc": "基础灵泉聚灵，每 6.5 秒产出灵力" },
+        { "tier": 2, "upgradeCost": 70, "hpMult": 1.35, "atkMult": 1.0, "energyMult": 1.4, "desc": "灵力产出 +40%，生命 +35%" },
+        { "tier": 3, "upgradeCost": 110, "hpMult": 1.75, "atkMult": 1.0, "energyMult": 1.9, "healSelf": 18, "desc": "灵力产出 +90%，每次聚灵自愈 18 点" }
+      ],
+      "stars": {
+        "1": { "name": "本命苏醒", "desc": "沉睡十六年苏醒的灵源式神，支撑无限契约供能", "lore": "「守界人大人，其实从你出生起我就一直住在你心里，今天终于能牵到你的手啦！」" },
+        "2": { "name": "灵泉涌动", "desc": "产费冷却缩短 12%", "intervalMult": 0.88, "lore": "「只要你继续收服更多伙伴，我体内的灵源之泉就会为你越涌越旺哦！」" },
+        "3": { "name": "向阳祈愿", "desc": "部署费用 -10（仅需 40）", "costReduce": 10, "lore": "「现世的教室、午后的阳光，还有大家的笑脸——就由我们一起来守护吧！」" }
+      }
+    },
+    {
+      "id": "hitate",
+      "name": "绯盾",
+      "title": "重盾姬武士",
+      "originTag": "爷爷临终托付 · 铁壁导师",
+      "role": "tank",
+      "roleLabel": "坦克",
+      "color": "#ef4444",
+      "portrait": "assets/portraits/hitate.png",
+      "sprite": "assets/sprites/unit_hitate.png",
+      "unlockLevel": 1,
+      "cost": 75,
+      "cooldown": 8.0,
+      "baseHp": 560,
+      "baseAtk": 16,
+      "armor": 6,
+      "atkInterval": 1.2,
+      "range": 0.9,
+      "hpGrowth": 0.11,
+      "atkGrowth": 0.08,
+      "tiers": [
+        { "tier": 1, "upgradeCost": 0, "hpMult": 1.0, "atkMult": 1.0, "armorBonus": 0, "desc": "阻挡前方妖怪并近战反击，吸收远程妖火" },
+        { "tier": 2, "upgradeCost": 80, "hpMult": 1.5, "atkMult": 1.35, "armorBonus": 4, "desc": "生命 +50%，护甲 +4，攻击 +35%" },
+        { "tier": 3, "upgradeCost": 130, "hpMult": 2.1, "atkMult": 1.8, "armorBonus": 8, "thorns": 8, "desc": "生命 +110%，护甲 +8，受击反伤 8 点" }
+      ],
+      "stars": {
+        "1": { "name": "先代之托", "desc": "爷爷留下的忠心重盾式神，高血量阻挡近战与吸收妖火", "lore": "「老爷子把你交给了我。在你能独当一面之前，别想让我退后半步。」" },
+        "2": { "name": "铁壁御守", "desc": "基础护甲额外 +5", "armorBonus": 5, "lore": "「虽然打破一人一式神的铁律很离谱……但看你这么努力，老爷子一定会笑的。」" },
+        "3": { "name": "不屈战意", "desc": "生命低于 40% 时每秒回复 18 点生命", "lowHpRegen": 18, "lore": "「这面盾曾守了爷爷五十年，如今它将为你开辟新的守界传奇！」" }
+      }
+    },
+    {
+      "id": "ran",
+      "name": "岚",
+      "title": "疾风弓姬",
+      "originTag": "通道初遇收服 · 远程单体",
+      "role": "ranger",
+      "roleLabel": "单体",
+      "color": "#10b981",
+      "portrait": "assets/portraits/ran.png",
+      "sprite": "assets/sprites/unit_ran.png",
+      "unlockLevel": 1,
+      "cost": 100,
+      "cooldown": 6.0,
+      "baseHp": 180,
+      "baseAtk": 24,
+      "armor": 0,
+      "atkInterval": 0.95,
+      "range": 6.0,
+      "projectile": "arrow",
+      "hpGrowth": 0.08,
+      "atkGrowth": 0.1,
+      "tiers": [
+        { "tier": 1, "upgradeCost": 0, "hpMult": 1.0, "atkMult": 1.0, "speedMult": 1.0, "desc": "6 格远程高频精准射击，克制轻甲妖怪" },
+        { "tier": 2, "upgradeCost": 95, "hpMult": 1.3, "atkMult": 1.45, "speedMult": 1.15, "desc": "攻击 +45%，攻速 +15%" },
+        { "tier": 3, "upgradeCost": 150, "hpMult": 1.65, "atkMult": 2.05, "speedMult": 1.3, "doubleShotChance": 0.35, "desc": "攻击 +105%，攻速 +30%，35% 触发二连矢" }
+      ],
+      "stars": {
+        "1": { "name": "风契初成", "desc": "主角打破铁律后主动收服的首位自由风灵", "lore": "「喂高中生，跟着你不仅灵力管够，还能看那么多热闹，这笔契约不亏！」" },
+        "2": { "name": "疾风连矢", "desc": "基础攻速提升 15%", "speedMult": 1.15, "lore": "「借山风之力，百步之外一箭贯心——可别拖我后腿哦。」" },
+        "3": { "name": "穿云暴击", "desc": "25% 概率造成 1.6 倍暴击伤害", "critChance": 0.25, "critMult": 1.6, "lore": "「放马过来吧鬼王！只要守界人指明方向，哪怕蚀月我也一箭射穿！」" }
+      }
+    },
+    {
+      "id": "yukine",
+      "name": "雪音",
+      "title": "寒霜雪女",
+      "originTag": "第2关收服 · 减速控场",
+      "role": "control",
+      "roleLabel": "减速",
+      "color": "#38bdf8",
+      "portrait": "assets/portraits/yukine.png",
+      "sprite": "assets/sprites/unit_yukine.png",
+      "unlockLevel": 2,
+      "cost": 125,
+      "cooldown": 7.5,
+      "baseHp": 190,
+      "baseAtk": 20,
+      "armor": 0,
+      "atkInterval": 1.35,
+      "range": 5.0,
+      "projectile": "frost",
+      "slowFactor": 0.45,
+      "slowDuration": 2.8,
+      "hpGrowth": 0.08,
+      "atkGrowth": 0.09,
+      "tiers": [
+        { "tier": 1, "upgradeCost": 0, "hpMult": 1.0, "atkMult": 1.0, "slowFactor": 0.45, "desc": "冰晶命中使目标减速 45%，克制高速突袭" },
+        { "tier": 2, "upgradeCost": 105, "hpMult": 1.3, "atkMult": 1.4, "slowFactor": 0.55, "desc": "攻击 +40%，减速强化至 55%" },
+        { "tier": 3, "upgradeCost": 165, "hpMult": 1.6, "atkMult": 1.95, "slowFactor": 0.65, "splashRadius": 0.9, "desc": "攻击 +95%，减速 65% 并引发小范围冰爆" }
+      ],
+      "stars": {
+        "1": { "name": "霜华初绽", "desc": "稳定减速控场，克制疾风镰鼬", "lore": "「喧闹的夜晚令人心烦……就请各位在寒霜中冷静片刻吧。」" },
+        "2": { "name": "极寒凝滞", "desc": "减速持续延长至 4 秒，并降低敌方攻速 25%", "slowDuration": 4.0, "atkSlow": 0.25, "lore": "「能收容百鬼的容器，内心却如此温暖……真是不可思议的人类少年。」" },
+        "3": { "name": "霜花溅射", "desc": "所有阶位冰弹附加小范围 50% 冰霜溅射", "splashRadius": 0.85, "lore": "「若这一夜注定漫长，便由我为你降下最澄澈的初雪。」" }
+      }
+    },
+    {
+      "id": "chika",
+      "name": "炽华",
+      "title": "爆炎火灵",
+      "originTag": "第3关收服 · 范围破甲",
+      "role": "aoe",
+      "roleLabel": "群伤破甲",
+      "color": "#f97316",
+      "portrait": "assets/portraits/chika.png",
+      "sprite": "assets/sprites/chihua_chibi.png",
+      "unlockLevel": 3,
+      "cost": 150,
+      "cooldown": 9.0,
+      "baseHp": 200,
+      "baseAtk": 48,
+      "armor": 0,
+      "atkInterval": 2.1,
+      "range": 4.0,
+      "projectile": "fireball",
+      "splashRadius": 1.35,
+      "armorBreak": 10,
+      "armorBreakDuration": 4.0,
+      "hpGrowth": 0.08,
+      "atkGrowth": 0.11,
+      "tiers": [
+        { "tier": 1, "upgradeCost": 0, "hpMult": 1.0, "atkMult": 1.0, "splashBonus": 0, "armorBreakBonus": 0, "desc": "大范围爆炎溅射并降低护甲 10 点，克重甲与分裂怪" },
+        { "tier": 2, "upgradeCost": 120, "hpMult": 1.3, "atkMult": 1.45, "splashBonus": 0.2, "armorBreakBonus": 4, "desc": "攻击 +45%，破甲 +4，爆炸范围扩大" },
+        { "tier": 3, "upgradeCost": 185, "hpMult": 1.65, "atkMult": 2.1, "splashBonus": 0.4, "armorBreakBonus": 8, "desc": "攻击 +110%，破甲 +8，业火清屏" }
+      ],
+      "stars": {
+        "1": { "name": "赤焰火筒", "desc": "范围爆炸并施加破甲", "lore": "「哈哈！什么铁壳子影傀儡，一发爆炎通通轰成烟花！」" },
+        "2": { "name": "碎甲业火", "desc": "基础破甲额外 +6，爆炸半径 +20%", "armorBreakBonus": 6, "splashMult": 1.2, "lore": "「听到了吗？那就是护甲碎裂时最悦耳的声响！」" },
+        "3": { "name": "炎狱灼烧", "desc": "命中额外造成目标最大生命 4% 真实灼烧（上限 60）", "burnPct": 0.04, "lore": "「借你的无限灵契燃尽灵界长夜，这一战我们要赢得轰轰烈烈！」" }
+      }
+    }
+  ]
+}

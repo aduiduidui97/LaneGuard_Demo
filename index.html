@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>界守百鬼录 · 双界策略塔防与式神养成</title>
+  <link rel="stylesheet" href="css/style.css?v=16" />
+</head>
+<body>
+  <!-- 全局暗夜氛围层：玄青渐变底 + 微弱神社暗景 + 暗角 + 纯 CSS 灵力萤火虫粒子 -->
+  <div class="global-backdrop" aria-hidden="true"></div>
+  <div class="global-vignette" aria-hidden="true"></div>
+  <div id="ambientParticles" class="ambient-particles" aria-hidden="true"></div>
+
+  <!-- 全屏封面启动页（Title Screen） -->
+  <!-- 预留自定义封面图位：将图片放入 ./assets/cover.png 后，在 style.css 的 .title-cover-art 启用即可；默认使用深靛蓝夜空 + 蚀月朱红渐变 + 径向暗角优雅降级 -->
+  <section id="titleScreen" class="title-screen" aria-label="界守百鬼录封面">
+    <div class="title-cover-art" data-cover-slot="./assets/cover.png" aria-hidden="true"></div>
+    <div class="title-eclipse-moon" aria-hidden="true"></div>
+    <div class="title-character-silhouettes" aria-hidden="true">
+      <img class="title-hero-art left" src="assets/portraits/hitate.png" alt="" />
+      <img class="title-hero-art center" src="assets/portraits/sayo.png" alt="" />
+      <img class="title-hero-art right" src="assets/portraits/yukine.png" alt="" />
+    </div>
+    <div class="title-vignette" aria-hidden="true"></div>
+
+    <div class="title-content">
+      <div class="title-kicker">
+        <span class="kicker-line"></span>
+        <span>双界守界传人 · 无限式神契约</span>
+        <span class="kicker-line"></span>
+      </div>
+
+      <h1 class="title-logo">界守百鬼录</h1>
+
+      <div class="title-ornament" aria-hidden="true">
+        <span></span><i>◆</i><span></span>
+      </div>
+
+      <p class="title-subtitle">
+        十六岁见习守界人打破「一人一式神」千年铁律，携本命灵源巫女与众式神镇守现世与灵界之狭。
+      </p>
+
+      <div class="title-cta-wrap">
+        <button id="btnEnterRealm" class="btn-seal-cta" type="button">
+          <span class="cta-seal-mark">界</span>
+          <span class="cta-label">踏入灵界</span>
+        </button>
+      </div>
+
+      <div class="title-footnote">
+        <span>和风策略塔防</span>
+        <i>·</i>
+        <span>局内升阶构筑</span>
+        <i>·</i>
+        <span>式神羁绊养成</span>
+        <i>·</i>
+        <span>无尽百鬼夜行</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 和风暗金玻璃拟态：账号登录 / 注册 / 游客登录弹窗 -->
+  <div id="authModal" class="auth-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
+    <div class="auth-modal-card">
+      <button type="button" class="auth-close-btn" id="btnAuthClose" aria-label="关闭登录窗口">×</button>
+      <div class="auth-head">
+        <div class="auth-eyebrow">双界守界人名录 · 本地多账号存档</div>
+        <h2 id="authModalTitle">缔结灵契 · 踏入灵界</h2>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">登 录</button>
+        <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">注册账号</button>
+      </div>
+
+      <div id="authErrorMsg" class="auth-error hidden" role="alert"></div>
+
+      <!-- 登录页签 -->
+      <form id="authLoginForm" class="auth-panel" autocomplete="on" novalidate>
+        <label class="auth-field">
+          <span>守界人账号</span>
+          <input type="text" id="authLoginUser" placeholder="请输入已注册的用户名 / 昵称" autocomplete="username" maxlength="20" />
+        </label>
+        <label class="auth-field">
+          <span>契约密码</span>
+          <div class="auth-password-wrap">
+            <input type="password" id="authLoginPass" placeholder="请输入密码（回车可直接登录）" autocomplete="current-password" maxlength="32" />
+            <button type="button" class="auth-pass-toggle" data-target="authLoginPass" aria-label="显示密码" title="显示密码" aria-pressed="false">
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+              <svg class="icon-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </label>
+        <label class="auth-remember">
+          <input type="checkbox" id="authRememberMe" />
+          <span>记住我 / 自动登录（下次打开自动填好账号）</span>
+        </label>
+        <button type="submit" class="btn btn-crimson btn-lg auth-submit-btn" id="btnAuthLoginSubmit">登 录</button>
+      </form>
+
+      <!-- 注册页签 -->
+      <form id="authRegisterForm" class="auth-panel hidden" autocomplete="off" novalidate>
+        <label class="auth-field">
+          <span>用户名 / 昵称</span>
+          <input type="text" id="authRegUser" placeholder="2 ~ 16 位字符，将作为存档名片" autocomplete="username" maxlength="20" />
+        </label>
+        <label class="auth-field">
+          <span>设置密码</span>
+          <div class="auth-password-wrap">
+            <input type="password" id="authRegPass" placeholder="至少 4 位字符" autocomplete="new-password" maxlength="32" />
+            <button type="button" class="auth-pass-toggle" data-target="authRegPass" aria-label="显示密码" title="显示密码" aria-pressed="false">
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+              <svg class="icon-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </label>
+        <label class="auth-field">
+          <span>确认密码</span>
+          <div class="auth-password-wrap">
+            <input type="password" id="authRegPass2" placeholder="再次输入密码以确认" autocomplete="new-password" maxlength="32" />
+            <button type="button" class="auth-pass-toggle" data-target="authRegPass2" aria-label="显示密码" title="显示密码" aria-pressed="false">
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+              <svg class="icon-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </label>
+        <button type="submit" class="btn btn-crimson btn-lg auth-submit-btn" id="btnAuthRegSubmit">注册并进入</button>
+      </form>
+
+      <div class="auth-divider" aria-hidden="true"><span>或</span></div>
+
+      <button type="button" class="btn btn-gold-outline auth-guest-btn" id="btnAuthGuest">游客登录（直接踏入灵界）</button>
+      <p class="auth-note">游客沿用默认存档进度；不同注册账号享有各自独立的本地存档。</p>
+    </div>
+  </div>
+
+  <!-- 守界军师 · 新手入门指南（首次进入：主界面 0.5s 渐暗 -> 小夜剧情对话引路 -> 两张教学图缩放淡入；常驻入口回看直达图一） -->
+  <div id="newbieGuideOverlay" class="guide-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guideStepTitle" aria-hidden="true">
+    <!-- 阶段 0：小夜底部剧情式出场引导 -->
+    <div id="guideSayoIntro" class="guide-sayo-intro hidden">
+      <div class="guide-sayo-stage">
+        <img
+          class="guide-sayo-portrait"
+          src="assets/portraits/sayo.png"
+          alt="小夜"
+          draggable="false"
+        />
+        <div id="guideSayoBox" class="story-box guide-sayo-box" role="button" tabindex="0" aria-label="点击查看新手指南">
+          <div class="story-speaker-row">
+            <span class="story-speaker">小夜</span>
+            <span class="story-title">本命灵源巫女</span>
+            <span class="story-progress">新手引路</span>
+          </div>
+          <p id="guideSayoText" class="story-text"></p>
+          <div class="guide-sayo-footer">
+            <span class="guide-sayo-tip">点击对话框任意处继续</span>
+            <button type="button" id="btnGuideStartLessons" class="guide-intro-next-btn">查看指南 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 阶段 1 & 2：两张教学指南图 -->
+    <div id="guideDialogWrap" class="guide-dialog-wrap hidden">
+      <div class="guide-top-bar">
+        <span id="guideStepTitle" class="guide-step-title">第 1 课：如何部署式神与运用灵力</span>
+        <div class="guide-top-right">
+          <span id="guideStepCounter" class="guide-step-counter">1 / 2</span>
+          <button type="button" id="btnGuideReplayClose" class="guide-replay-close hidden" aria-label="关闭新手指南" title="关闭新手指南">×</button>
+        </div>
+      </div>
+      <div class="guide-stage" id="guideStage">
+        <img
+          id="guideImgLesson1"
+          class="guide-slide is-active"
+          src="assets/guide/guide_lesson1.png?v=2"
+          alt="第1课：如何部署式神与运用灵力"
+          draggable="false"
+        />
+        <img
+          id="guideImgLesson2"
+          class="guide-slide"
+          src="assets/guide/guide_lesson2.png"
+          alt="第2课：式神好感度养成与灵膳商店"
+          draggable="false"
+        />
+        <button
+          type="button"
+          id="btnGuideAction"
+          class="guide-action-btn"
+          aria-label="式神好感养成"
+          title="点击进入下一课：式神好感养成"
+        >
+          <span class="sr-only guide-btn-label">式神好感养成 →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- 顶部悬浮半透明和风导航栏 -->
+    <header class="topbar">
+      <button type="button" class="brand" id="brandHomeBtn" title="点击返回封面页">
+        <span class="brand-seal">界</span>
+        <div class="brand-text">
+          <h1>界守百鬼录</h1>
+          <span class="brand-sub">返回封面 · 双界守界录</span>
+        </div>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-btn active" data-tab="campaign">出征主线</button>
+        <button class="nav-btn" data-tab="endless">无尽百鬼</button>
+        <button class="nav-btn" data-tab="units">式神养成</button>
+        <button class="nav-btn" data-tab="market">灵市战报</button>
+        <button class="nav-btn" data-tab="codex">百鬼图鉴</button>
+        <button class="nav-btn" data-tab="cuisine">灵膳商店</button>
+      </nav>
+
+      <div class="status-pills">
+        <div class="pill user-pill" id="userIdentityPill" title="当前登录身份">
+          <span id="headerUserName">👤 游客</span>
+          <button type="button" class="user-switch-btn" id="btnSwitchAccount" title="切换账号或返回封面登录">切换账号</button>
+        </div>
+        <div class="pill soul-pill" title="局外养成货币：魂玉">
+          <span class="soul-gem" aria-hidden="true">◈</span>
+          <span class="pill-label">魂玉</span>
+          <strong id="headerSoul">0</strong>
+        </div>
+        <div class="pill mode-pill" id="modeBadge" title="自动探测本地 Python 后端或切换离线存档">
+          <span class="mode-dot"></span>
+          <span id="modeText">连接检测中...</span>
+        </div>
+        <div class="audio-control-wrap" data-audio-control="lobby">
+          <button
+            type="button"
+            class="pill bgm-mute-btn"
+            id="btnBgmMuteLobby"
+            title="点击一键静音 · 悬停调节三轨音量"
+            aria-label="切换静音或展开音量控制"
+            aria-pressed="false"
+            aria-expanded="false"
+          >
+            <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.4" />
+              <line x1="3" y1="3" x2="21" y2="21" />
+            </svg>
+          </button>
+          <div class="audio-popover" role="region" aria-label="音频设置">
+            <div class="audio-popover-head">
+              <button type="button" class="audio-popover-title audio-bgm-switch-btn" data-bgm-switch title="点击循环切换背景音乐">
+                <span>更换背景音乐</span>
+                <span class="audio-bgm-switch-arrow" aria-hidden="true">↻</span>
+              </button>
+              <button type="button" class="audio-popover-badge" data-audio-status title="点击切换静音">开启</button>
+            </div>
+            <div class="audio-track-now" data-audio-track-now aria-live="polite">
+              <span class="audio-track-note" aria-hidden="true">♪</span>
+              <span class="audio-track-name" data-audio-track-name>出征主线 · 灵界古道</span>
+            </div>
+            <div class="audio-slider-list" data-audio-sliders>
+              <label class="audio-slider-row">
+                <span class="audio-slider-label">背景音</span>
+                <input type="range" class="audio-slider" min="0" max="100" step="1" value="60" data-audio-channel="bgm" aria-label="背景音音量" />
+                <span class="audio-slider-val" data-audio-val="bgm">60</span>
+              </label>
+              <label class="audio-slider-row">
+                <span class="audio-slider-label">人物语音</span>
+                <input type="range" class="audio-slider" min="0" max="100" step="1" value="85" data-audio-channel="voice" aria-label="人物语音音量" />
+                <span class="audio-slider-val" data-audio-val="voice">85</span>
+              </label>
+              <label class="audio-slider-row">
+                <span class="audio-slider-label">音效</span>
+                <input type="range" class="audio-slider" min="0" max="100" step="1" value="70" data-audio-channel="sfx" aria-label="音效音量" />
+                <span class="audio-slider-val" data-audio-val="sfx">70</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主内容区（非战斗页签） -->
+    <main id="lobbyView" class="lobby-main">
+      <!-- 1. 出征主线 -->
+      <section id="tab-campaign" class="tab-panel active">
+        <div class="section-banner scroll-panel">
+          <div class="banner-copy">
+            <div class="banner-eyebrow">现世与灵界之狭 · 主线六幕</div>
+            <h2>古道镇魂 · 百鬼出征</h2>
+            <p>打破「一人一式神」铁律，逐幕收服众式神、平息鬼王发动的灵界暴乱。</p>
+          </div>
+          <div class="campaign-banner-actions">
+            <button type="button" class="btn btn-sm btn-gold-outline guide-reopen-btn" id="btnReopenNewbieGuide" title="随时重新查看新手入门指南">
+              <svg class="guide-reopen-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span>新手指南</span>
+            </button>
+            <label class="toggle-inline">
+              <input type="checkbox" id="skipStoryToggle" />
+              <span>跳过已通关剧情</span>
+            </label>
+          </div>
+        </div>
+        <div class="campaign-layout">
+          <div class="level-list" id="levelList"></div>
+          <aside class="level-detail-card scroll-panel" id="levelDetailCard"></aside>
+        </div>
+      </section>
+
+      <!-- 2. 无尽百鬼夜行 -->
+      <section id="tab-endless" class="tab-panel">
+        <div class="endless-hero scroll-panel">
+          <div class="endless-hero-info">
+            <!-- 左侧主面板氛围背景插图层（预留 ./assets/endless_bg.png，未加载时优雅降级无破图） -->
+            <div class="endless-bg-layer" aria-hidden="true">
+              <img id="endlessBgImg" class="endless-bg-img" src="./assets/endless_bg.png" alt="" />
+            </div>
+            <div class="endless-bg-scrim" aria-hidden="true"></div>
+
+            <!-- 上半区：百鬼夜行阵容展示台（鬼王居中 C 位 + 四小鬼左右错落，独立悬停呼吸抖动） -->
+            <div id="endlessYokaiStage" class="endless-yokai-stage" aria-label="无尽百鬼阵容展示"></div>
+
+            <div class="endless-info-content">
+              <span class="tag-crimson">无限关卡 · 冲榜模式</span>
+              <h2>无尽百鬼夜行</h2>
+              <p>
+                灵界通道深处永无止境的百鬼潮汐。敌方血量与攻击随波次平滑攀升，每 <strong>5 波</strong>降临强化版鬼王·夜叉。
+                每清一波可三选一和风灵符构筑（带数值叠加上限防溢出），坚持波次越多结算魂玉越丰厚。
+              </p>
+              <div class="endless-stats-row">
+                <div class="mini-stat">
+                  <span>历史最高波次</span>
+                  <strong id="endlessBestWave">0 波</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>每波魂玉奖励</span>
+                  <strong>32 魂玉 / 波</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>当前解锁状态</span>
+                  <strong id="endlessLockStatus">待解锁</strong>
+                </div>
+              </div>
+              <div class="endless-actions">
+                <button class="btn btn-crimson btn-lg" id="btnStartEndless">开启无尽百鬼夜行</button>
+                <button class="btn btn-ghost" id="btnPreviewEndless">测试模式直接体验</button>
+              </div>
+            </div>
+          </div>
+          <div class="endless-leaderboard-box scroll-inset">
+            <h3>无尽最高波次榜</h3>
+            <div id="endlessLeaderboardList" class="leaderboard-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 式神养成（局外 Meta） -->
+      <section id="tab-units" class="tab-panel">
+        <div class="units-layout">
+          <div class="unit-roster" id="unitRoster"></div>
+          <div class="unit-detail scroll-panel" id="unitDetail"></div>
+        </div>
+      </section>
+
+      <!-- 4. 灵市 & 战报（Charles 抓包 & QA 靶场） -->
+      <section id="tab-market" class="tab-panel">
+        <div class="market-shell">
+          <div class="market-grid">
+            <div class="card-panel scroll-panel">
+              <h3>灵市常驻祈福 · 永久局外加成</h3>
+              <p class="panel-hint">本地后端模式下，所有购买请求走 <code>POST /api/shop/buy</code>（含幂等性 <code>requestId</code> 与余额校验），支持 Charles 抓包演练。</p>
+              <div id="shopList" class="shop-list"></div>
+            </div>
+
+            <div class="card-panel scroll-panel">
+              <h3>QA 调试与接口联调台</h3>
+              <p class="panel-hint">供测试回归与快速体验满编高阶式神；可一键恢复纯净初始存档。</p>
+              <div class="qa-tools-row">
+                <button class="btn btn-gold" id="btnQaGrant">发放测试资源 (+600 魂玉 + 全解锁)</button>
+                <button class="btn btn-danger-outline" id="btnQaReset">重置初始存档</button>
+              </div>
+              <div class="qa-info-box">
+                <strong>Charles 抓包与防篡改演练接口：</strong>
+                <ul>
+                  <li><code>POST /api/unit/upgrade</code> — 升级扣费与满级边界</li>
+                  <li><code>POST /api/unit/star</code> — 升星突破与幂等重放拦截</li>
+                  <li><code>POST /api/shop/buy</code> — 数量负数/越界/余额校验</li>
+                  <li><code>POST /api/battle/submit</code> — 战报耗时与奖励防篡改</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel scroll-panel history-panel">
+            <h3>近期战报卷宗</h3>
+            <div id="battleHistoryList" class="history-table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 百鬼图鉴 -->
+      <section id="tab-codex" class="tab-panel">
+        <div class="section-banner scroll-panel">
+          <div class="banner-copy">
+            <div class="banner-eyebrow">百鬼夜行录 · 数据配置速查</div>
+            <h2>百鬼图鉴与克制总览</h2>
+            <p>全部妖怪数值由 <code>data/enemies.json</code> 驱动，伤害公式：<code>max(1, 攻击 - max(0, 护甲 - 破甲))</code>。</p>
+          </div>
+        </div>
+        <div id="codexGrid" class="codex-grid"></div>
+      </section>
+
+      <!-- 6. 灵膳商店（杂货铺采购刷新 + 灵膳厨房料理合成） -->
+      <section id="tab-cuisine" class="tab-panel">
+        <div class="section-banner scroll-panel cuisine-banner">
+          <div class="banner-copy">
+            <div class="banner-eyebrow">神社御膳坊 · 食材采购与灵膳烹制</div>
+            <h2>灵膳商店</h2>
+            <p>消耗魂玉采购随机食材/料理，或在厨房烹制专属灵膳，前往「式神养成」投喂提升好感与战力。</p>
+          </div>
+          <div class="cuisine-banner-controls">
+            <div class="cuisine-subtabs" role="tablist">
+              <button type="button" class="cuisine-subtab active" data-cuisine-sub="grocery" role="tab" aria-selected="true">🛍️ 杂货铺（购买/刷新）</button>
+              <button type="button" class="cuisine-subtab" data-cuisine-sub="kitchen" role="tab" aria-selected="false">🍳 料理合成</button>
+            </div>
+            <button type="button" class="btn btn-gold-outline btn-sm" id="btnRefreshCuisineShop">🔄 刷新货物（消耗 20 魂玉）</button>
+          </div>
+        </div>
+
+        <div class="cuisine-body">
+          <div id="cuisineGroceryPanel" class="cuisine-panel">
+            <div id="cuisineShopGrid" class="cuisine-shop-grid"></div>
+          </div>
+          <div id="cuisineKitchenPanel" class="cuisine-panel hidden">
+            <div id="cuisineRecipeGrid" class="cuisine-recipe-grid"></div>
+          </div>
+          <div class="cuisine-pantry-bar scroll-panel">
+            <span class="pantry-title">🎒 灵膳背包</span>
+            <div id="cuisinePantryList" class="pantry-items"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 灵膳商店专属：左下角放大纯透明底小夜看板娘 + 暗金毛玻璃互动气泡（仅在灵膳商店显示，绝不遮挡商品与背包点击） -->
+      <aside id="cuisineMascot" class="cuisine-mascot-fixed" aria-label="灵膳商店看板娘小夜" aria-hidden="true">
+        <div
+          id="cuisineMascotTrigger"
+          class="cuisine-mascot-stage"
+          role="button"
+          tabindex="0"
+          aria-label="点击与小夜对话"
+          title="点击与小夜互动"
+        >
+          <div id="cuisineMascotBubble" class="cuisine-mascot-bubble" role="status" aria-live="polite">
+            <div class="cuisine-bubble-speaker">小夜</div>
+            <p id="cuisineMascotText" class="cuisine-bubble-text">欢迎来到商店。</p>
+          </div>
+          <div id="cuisineMascotArtWrap" class="cuisine-mascot-art-wrap">
+            <img
+              id="cuisineMascotImg"
+              class="cuisine-mascot-img"
+              src="assets/portraits/sayo_shop_cutout.png?v=1"
+              alt="小夜"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 局内战斗主界面（独立全幅竞技场） -->
+    <section id="battleView" class="battle-view hidden">
+      <div class="battle-hud">
+        <div class="hud-left">
+          <button class="btn btn-sm btn-ghost" id="btnBattleExit">← 撤离</button>
+          <div class="hud-title-wrap">
+            <strong id="hudLevelName">第一幕 · 托付之夜</strong>
+            <span id="hudWaveText">第 1 / 3 波</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-badge energy-badge">
+            <span>✨ 灵力</span>
+            <strong id="hudEnergy">150</strong>
+          </div>
+          <div class="hud-badge lives-badge">
+            <span>⛩️ 结界</span>
+            <strong id="hudLives">3 / 3</strong>
+          </div>
+          <div class="hud-badge kills-badge">
+            <span>⚔️ 击杀</span>
+            <strong id="hudKills">0</strong>
+          </div>
+          <div class="hud-buffs" id="hudBuffs" title="当前生效的肉鸽灵符"></div>
+        </div>
+
+        <div class="hud-right">
+          <button class="btn btn-sm btn-ghost" id="btnBattlePause">⏸ 暂停</button>
+          <button class="btn btn-sm btn-gold-outline" id="btnBattleSpeed">1× 速度</button>
+          <button class="btn btn-sm btn-ghost" id="btnBattleRestart">↻ 重开</button>
+          <div class="audio-control-wrap" data-audio-control="battle">
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost bgm-mute-btn"
+              id="btnBgmMuteBattle"
+              title="点击一键静音 · 悬停调节三轨音量"
+              aria-label="切换静音或展开音量控制"
+              aria-pressed="false"
+              aria-expanded="false"
+            >
+              <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.4" />
+                <line x1="3" y1="3" x2="21" y2="21" />
+              </svg>
+            </button>
+            <div class="audio-popover" role="region" aria-label="音频设置">
+              <div class="audio-popover-head">
+                <button type="button" class="audio-popover-title audio-bgm-switch-btn" data-bgm-switch title="点击循环切换背景音乐">
+                  <span>更换背景音乐</span>
+                  <span class="audio-bgm-switch-arrow" aria-hidden="true">↻</span>
+                </button>
+                <button type="button" class="audio-popover-badge" data-audio-status title="点击切换静音">开启</button>
+              </div>
+              <div class="audio-track-now" data-audio-track-now aria-live="polite">
+                <span class="audio-track-note" aria-hidden="true">♪</span>
+                <span class="audio-track-name" data-audio-track-name>战场蓄势 · 疾弦起势</span>
+              </div>
+              <div class="audio-slider-list" data-audio-sliders>
+                <label class="audio-slider-row">
+                  <span class="audio-slider-label">背景音</span>
+                  <input type="range" class="audio-slider" min="0" max="100" step="1" value="60" data-audio-channel="bgm" aria-label="背景音音量" />
+                  <span class="audio-slider-val" data-audio-val="bgm">60</span>
+                </label>
+                <label class="audio-slider-row">
+                  <span class="audio-slider-label">人物语音</span>
+                  <input type="range" class="audio-slider" min="0" max="100" step="1" value="85" data-audio-channel="voice" aria-label="人物语音音量" />
+                  <span class="audio-slider-val" data-audio-val="voice">85</span>
+                </label>
+                <label class="audio-slider-row">
+                  <span class="audio-slider-label">音效</span>
+                  <input type="range" class="audio-slider" min="0" max="100" step="1" value="70" data-audio-channel="sfx" aria-label="音效音量" />
+                  <span class="audio-slider-val" data-audio-val="sfx">70</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 战斗棋盘画布容器 -->
+      <div class="battle-stage-wrap" id="battleStageWrap">
+        <canvas id="battleCanvas" width="1120" height="560"></canvas>
+
+        <!-- Boss / 波次公告条 -->
+        <div id="waveBanner" class="wave-banner hidden">第 1 波 · 试探前锋</div>
+
+        <!-- 战术暂停顶部浮条（严格 pointer-events: none，绝不拦截棋盘与卡牌点击） -->
+        <div id="pauseBanner" class="pause-banner hidden">⏸ 战术暂停中 · 可自由切换部署 / 升阶 / 撤退式神</div>
+
+        <!-- 点击场上式神弹出的【局内升阶 / 撤退】浮窗 -->
+        <div id="unitPopover" class="unit-popover hidden">
+          <div class="popover-head">
+            <strong id="popUnitName">小夜</strong>
+            <span class="tier-chip" id="popUnitTier">1 阶</span>
+          </div>
+          <div class="popover-stats" id="popUnitStats"></div>
+          <div class="popover-next" id="popUnitNext"></div>
+          <div class="popover-actions">
+            <button class="btn btn-sm btn-gold" id="btnUnitTierUp">⬆ 升阶</button>
+            <button class="btn btn-sm btn-danger-outline" id="btnUnitRetreat">撤退返费</button>
+            <button class="btn btn-sm btn-ghost" id="btnPopClose">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部式神出战卡槽 -->
+      <div class="battle-deck-bar" id="battleDeckBar">
+        <!-- 悬停 0.5s 或点击式神卡时在卡槽上方弹出的实时数值表（pointer-events: none 不遮挡部署点击） -->
+        <div id="deckStatTooltip" class="deck-stat-tooltip hidden" aria-hidden="true"></div>
+        <div class="deck-cards" id="battleDeck"></div>
+        <div class="deck-tools">
+          <button class="tool-card" id="btnShovelMode" title="点击撤退场上式神并返还 50% 灵力">
+            <span class="tool-icon">🎐</span>
+            <span class="tool-label">召回返费</span>
+          </button>
+          <div class="battle-tip" id="battleTip">
+            提示：点选下方卡牌部署式神；点击场上式神可消耗灵力<strong>局内升阶（1→3阶）</strong>！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视觉小说式剧情演出浮层（居中 16:9 剧场画框 + 紧凑左右立绘 + 同宽对齐对话框） -->
+    <div id="storyOverlay" class="story-overlay hidden">
+      <div class="story-backdrop" aria-hidden="true"></div>
+      <div class="story-stage" id="storyStage">
+        <div class="story-cg-frame" id="storyCgFrame">
+          <div class="story-bg-slot bg-theme-default is-visible" id="storyBgGradA" aria-hidden="true"></div>
+          <div class="story-bg-slot" id="storyBgGradB" aria-hidden="true"></div>
+          <div class="story-bg-img" id="storyBgImgA" aria-hidden="true"></div>
+          <div class="story-bg-img" id="storyBgImgB" aria-hidden="true"></div>
+          <div class="story-bg-vignette" aria-hidden="true"></div>
+          <div class="story-aura-layer" id="storyAuraLayer" aria-hidden="true"></div>
+          <div class="story-flash-layer" id="storyFlashLayer" aria-hidden="true"></div>
+          <img id="storyPortraitLeft" class="story-portrait left hidden" alt="左侧立绘" />
+          <img id="storyPortraitRight" class="story-portrait right hidden" alt="右侧立绘" />
+          <button class="btn btn-sm btn-ghost story-skip-btn" id="btnStorySkip">跳过剧情 ⏭</button>
+        </div>
+        <div class="story-box" id="storyBox">
+          <div class="story-speaker-row">
+            <span class="story-speaker" id="storySpeaker">小夜</span>
+            <span class="story-title" id="storySpeakerTitle">灵源巫女</span>
+            <span class="story-progress" id="storyProgress">1 / 9</span>
+          </div>
+          <p class="story-text" id="storyText"></p>
+          <div class="story-box-footer">
+            <div class="audio-control-wrap audio-control-story" data-audio-control="story">
+              <button
+                type="button"
+                class="bgm-mute-btn story-audio-btn"
+                id="btnBgmMuteStory"
+                title="点击一键静音 · 悬停调节三轨音量"
+                aria-label="切换静音或展开音量控制"
+                aria-pressed="false"
+                aria-expanded="false"
+              >
+                <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.4" />
+                  <line x1="3" y1="3" x2="21" y2="21" />
+                </svg>
+              </button>
+              <div class="audio-popover audio-popover-up" role="region" aria-label="音频设置">
+                <div class="audio-popover-head">
+                  <button type="button" class="audio-popover-title audio-bgm-switch-btn" data-bgm-switch title="点击循环切换背景音乐">
+                    <span>更换背景音乐</span>
+                    <span class="audio-bgm-switch-arrow" aria-hidden="true">↻</span>
+                  </button>
+                  <button type="button" class="audio-popover-badge" data-audio-status title="点击切换静音">开启</button>
+                </div>
+                <div class="audio-track-now" data-audio-track-now aria-live="polite">
+                  <span class="audio-track-note" aria-hidden="true">♪</span>
+                  <span class="audio-track-name" data-audio-track-name>出征主线 · 灵界古道</span>
+                </div>
+                <div class="audio-slider-list" data-audio-sliders>
+                  <label class="audio-slider-row">
+                    <span class="audio-slider-label">背景音</span>
+                    <input type="range" class="audio-slider" min="0" max="100" step="1" value="60" data-audio-channel="bgm" aria-label="背景音音量" />
+                    <span class="audio-slider-val" data-audio-val="bgm">60</span>
+                  </label>
+                  <label class="audio-slider-row">
+                    <span class="audio-slider-label">人物语音</span>
+                    <input type="range" class="audio-slider" min="0" max="100" step="1" value="85" data-audio-channel="voice" aria-label="人物语音音量" />
+                    <span class="audio-slider-val" data-audio-val="voice">85</span>
+                  </label>
+                  <label class="audio-slider-row">
+                    <span class="audio-slider-label">音效</span>
+                    <input type="range" class="audio-slider" min="0" max="100" step="1" value="70" data-audio-channel="sfx" aria-label="音效音量" />
+                    <span class="audio-slider-val" data-audio-val="sfx">70</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="story-hint">点击对话框继续 ▸</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 波次间隙肉鸽三选一灵符弹窗 -->
+    <div id="buffModal" class="modal-overlay hidden">
+      <div class="modal-card scroll-panel buff-modal-card">
+        <span class="tag-gold">波次净化奖励 · 灵符三选一</span>
+        <h3>择一道灵符加持全军</h3>
+        <p class="modal-sub">灵符可叠加生效（均设有安全上限以保证长线数值平衡）</p>
+        <div class="buff-choices" id="buffChoices"></div>
+      </div>
+    </div>
+
+    <!-- 战斗结算弹窗 -->
+    <div id="resultModal" class="modal-overlay hidden">
+      <div class="result-modal-layout" id="resultModalLayout">
+        <!-- 仅战斗失败（「结界突破 · 撤退重整」）时在左侧展示与灵膳商店同款的小夜看板娘提示组件 -->
+        <aside id="defeatSayoMascot" class="defeat-sayo-mascot hidden" aria-label="小夜战败提示" aria-hidden="true">
+          <div
+            id="defeatSayoStage"
+            class="defeat-sayo-stage"
+            role="button"
+            tabindex="0"
+            aria-label="点击重听小夜提示语音"
+            title="点击重听小夜提示语音"
+          >
+            <div id="defeatSayoBubble" class="cuisine-mascot-bubble defeat-sayo-bubble" role="status" aria-live="polite">
+              <div class="cuisine-bubble-speaker">小夜</div>
+              <p id="defeatSayoText" class="cuisine-bubble-text">主人可以尝试提升式神好感度，或者升阶来加强战力哦。</p>
+            </div>
+            <div id="defeatSayoArtWrap" class="cuisine-mascot-art-wrap defeat-sayo-art-wrap">
+              <img
+                id="defeatSayoImg"
+                class="cuisine-mascot-img defeat-sayo-img"
+                src="assets/portraits/sayo_shop_cutout.png?v=1"
+                alt="小夜"
+                draggable="false"
+              />
+            </div>
+          </div>
+        </aside>
+
+        <div class="modal-card scroll-panel result-modal-card">
+          <div id="resultBadge" class="result-badge victory">封印稳固 · 胜利</div>
+          <h2 id="resultTitle">第一幕 · 托付之夜</h2>
+          <div class="result-stats" id="resultStats"></div>
+          <div id="resultUnlockBanner" class="unlock-banner hidden"></div>
+          <div class="result-actions">
+            <button class="btn btn-crimson" id="btnResultPrimary">返回出征</button>
+            <button class="btn btn-gold-outline" id="btnResultReplay">再来一局</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轻量 Toast 提示 -->
+    <div id="toastContainer" class="toast-container"></div>
+  </div>
+
+  <!-- 出征主线 · 本幕出没百鬼详细数值浮窗（点击怪物标签弹出，绝不遮挡「出征此幕」按钮） -->
+  <div id="campaignEnemyPopover" class="enemy-detail-popover hidden" role="dialog" aria-hidden="true"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dataLoader.js"></script>
+  <script src="js/storyPlayer.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/battleEngine.js"></script>
+  <script src="js/metaUI.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

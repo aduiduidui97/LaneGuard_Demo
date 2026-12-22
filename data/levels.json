@@ -1,0 +1,744 @@
+{
+  "grid": {
+    "rows": 5,
+    "cols": 9
+  },
+  "roguelikeBuffs": [
+    { "id": "atk_up", "name": "灵刃加持", "desc": "全体己方攻击力 +15%（可叠加，上限 +150%）", "type": "atkMult", "value": 0.15, "maxCap": 1.5, "icon": "⚔️" },
+    { "id": "hp_up", "name": "结界固守", "desc": "全体己方最大生命 +20% 并立刻回复 25% 生命（上限 +160%）", "type": "hpMult", "value": 0.20, "maxCap": 1.6, "icon": "🛡️" },
+    { "id": "energy_burst", "name": "灵泉奔涌", "desc": "立即获得 95 点灵力", "type": "instantEnergy", "value": 95, "icon": "✨" },
+    { "id": "speed_up", "name": "迅风秘咒", "desc": "全体己方攻速 +15%（可叠加，上限 +120%）", "type": "speedMult", "value": 0.15, "maxCap": 1.2, "icon": "🌪️" },
+    { "id": "upgrade_discount", "name": "神书共鸣", "desc": "局内单位升阶费用降低 20%（封顶 60%，防负数溢出）", "type": "upgradeDiscount", "value": 0.20, "maxCap": 0.60, "icon": "📜" },
+    { "id": "kill_energy", "name": "聚魂提灯", "desc": "每次击杀妖怪额外获得 +6 灵力（上限 +36）", "type": "killEnergyBonus", "value": 6, "maxCap": 36, "icon": "🏮" }
+  ],
+  "endless": {
+    "name": "无尽百鬼夜行",
+    "subtitle": "动态波次 · 每 5 波降临强化鬼王 · 冲击最高波次排行榜",
+    "startEnergy": 260,
+    "passiveEnergyRate": 6.5,
+    "baseLives": 5,
+    "soulPerWave": 32,
+    "bossEveryWaves": 5,
+    "hpScalePerWave": 0.14,
+    "atkScalePerWave": 0.08,
+    "tiles": [
+      { "row": 1, "col": 2, "type": "atk_boost" },
+      { "row": 2, "col": 3, "type": "atk_boost" },
+      { "row": 3, "col": 2, "type": "atk_boost" }
+    ]
+  },
+  "levels": [
+    {
+      "id": 1,
+      "name": "第一幕 · 托付之夜",
+      "subtitle": "本命觉醒：聚灵供能、重盾阻挡与局内升阶",
+      "startEnergy": 160,
+      "passiveEnergyRate": 4.5,
+      "baseLives": 3,
+      "rewardSoul": 80,
+      "firstClearBonus": 50,
+      "unlockUnit": null,
+      "enemyHpMult": 1.0,
+      "enemyAtkMult": 1.0,
+      "purifyRewardWaves": [2],
+      "tiles": [
+        { "row": 2, "col": 3, "type": "atk_boost" }
+      ],
+      "waves": [
+        {
+          "name": "第 1 波 · 试探前锋",
+          "spawns": [
+            { "time": 9.0, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 16.0, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 23.0, "row": 3, "enemyId": "lantern_imp" }
+          ]
+        },
+        {
+          "name": "第 2 波 · 古道夜行",
+          "spawns": [
+            { "time": 3.0, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 7.5, "row": 0, "enemyId": "lantern_imp" },
+            { "time": 11.5, "row": 4, "enemyId": "lantern_imp" },
+            { "time": 15.5, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 18.5, "row": 1, "enemyId": "lantern_imp" }
+          ]
+        },
+        {
+          "name": "第 3 波 · 孤灯群袭",
+          "spawns": [
+            { "time": 2.5, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 5.5, "row": 3, "enemyId": "lantern_imp" },
+            { "time": 8.5, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 11.0, "row": 0, "enemyId": "lantern_imp" },
+            { "time": 13.5, "row": 4, "enemyId": "lantern_imp" },
+            { "time": 16.0, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 18.0, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 19.5, "row": 3, "enemyId": "lantern_imp" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "第二幕 · 疾风破界",
+      "subtitle": "收服「寒霜雪女」：减速控场克制高速镰鼬",
+      "startEnergy": 185,
+      "passiveEnergyRate": 4.8,
+      "baseLives": 3,
+      "rewardSoul": 110,
+      "firstClearBonus": 70,
+      "unlockUnit": "yukine",
+      "enemyHpMult": 1.2,
+      "enemyAtkMult": 1.1,
+      "purifyRewardWaves": [3],
+      "tiles": [
+        { "row": 1, "col": 2, "type": "atk_boost" },
+        { "row": 3, "col": 2, "type": "atk_boost" }
+      ],
+      "waves": [
+        {
+          "name": "第 1 波 · 风声鹤唳",
+          "spawns": [
+            { "time": 10.0, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 17.0, "row": 3, "enemyId": "lantern_imp" },
+            { "time": 23.5, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 29.5, "row": 1, "enemyId": "kamaitachi" }
+          ]
+        },
+        {
+          "name": "第 2 波 · 镰鼬突袭",
+          "spawns": [
+            { "time": 3.0, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 7.0, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 11.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 14.5, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 18.0, "row": 3, "enemyId": "lantern_imp" },
+            { "time": 21.0, "row": 2, "enemyId": "kamaitachi" }
+          ]
+        },
+        {
+          "name": "第 3 波 · 疾风穿林",
+          "spawns": [
+            { "time": 2.5, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 5.5, "row": 3, "enemyId": "lantern_imp" },
+            { "time": 8.5, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 11.5, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 14.5, "row": 4, "enemyId": "lantern_imp" },
+            { "time": 17.0, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 19.5, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 22.0, "row": 2, "enemyId": "lantern_imp" }
+          ]
+        },
+        {
+          "name": "第 4 波 · 狂风骤袭",
+          "spawns": [
+            { "time": 2.0, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 3.8, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 5.4, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 7.2, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 9.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 10.8, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 12.6, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 14.4, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 16.2, "row": 0, "enemyId": "lantern_imp" },
+            { "time": 18.0, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 19.8, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 21.6, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 23.4, "row": 3, "enemyId": "lantern_imp" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "第三幕 · 铁壁试探",
+      "subtitle": "收服「爆炎火灵」：破甲 AOE 克制玄铁盾妖",
+      "startEnergy": 200,
+      "passiveEnergyRate": 5.0,
+      "baseLives": 3,
+      "rewardSoul": 140,
+      "firstClearBonus": 90,
+      "unlockUnit": "chika",
+      "enemyHpMult": 1.45,
+      "enemyAtkMult": 1.2,
+      "purifyRewardWaves": [2, 4],
+      "tiles": [
+        { "row": 2, "col": 4, "type": "blocked" },
+        { "row": 2, "col": 2, "type": "atk_boost" }
+      ],
+      "waves": [
+        {
+          "name": "第 1 波 · 玄铁列阵",
+          "spawns": [
+            { "time": 10.0, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 17.0, "row": 3, "enemyId": "lantern_imp" },
+            { "time": 24.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 30.5, "row": 2, "enemyId": "lantern_imp" }
+          ]
+        },
+        {
+          "name": "第 2 波 · 盾矛试压",
+          "spawns": [
+            { "time": 3.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 6.5, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 10.5, "row": 3, "enemyId": "shield_oni" },
+            { "time": 14.0, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 17.5, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 20.5, "row": 0, "enemyId": "kamaitachi" }
+          ]
+        },
+        {
+          "name": "第 3 波 · 铁壁合围",
+          "spawns": [
+            { "time": 2.5, "row": 2, "enemyId": "shield_oni" },
+            { "time": 5.5, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 8.5, "row": 3, "enemyId": "shield_oni" },
+            { "time": 11.5, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 14.5, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 17.5, "row": 1, "enemyId": "shield_oni" },
+            { "time": 20.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 22.5, "row": 3, "enemyId": "lantern_imp" }
+          ]
+        },
+        {
+          "name": "第 4 波 · 重甲突进",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.8, "row": 3, "enemyId": "shield_oni" },
+            { "time": 5.8, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 7.6, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 9.6, "row": 2, "enemyId": "shield_oni" },
+            { "time": 11.6, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 13.4, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 15.4, "row": 0, "enemyId": "shield_oni" },
+            { "time": 17.2, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 19.2, "row": 4, "enemyId": "shield_oni" },
+            { "time": 21.0, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 23.0, "row": 3, "enemyId": "lantern_imp" }
+          ]
+        },
+        {
+          "name": "第 5 波 · 坚阵总攻",
+          "spawns": [
+            { "time": 2.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 3.5, "row": 1, "enemyId": "shield_oni" },
+            { "time": 5.0, "row": 3, "enemyId": "shield_oni" },
+            { "time": 6.6, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 8.1, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 9.7, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 11.2, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 12.7, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 14.3, "row": 0, "enemyId": "shield_oni" },
+            { "time": 15.8, "row": 4, "enemyId": "shield_oni" },
+            { "time": 17.4, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 18.9, "row": 1, "enemyId": "shield_oni" },
+            { "time": 20.4, "row": 3, "enemyId": "shield_oni" },
+            { "time": 22.0, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 23.5, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 25.0, "row": 2, "enemyId": "lantern_imp" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "第四幕 · 暴乱前兆",
+      "subtitle": "战术考验：妖狐远程点杀，前排重盾护后排",
+      "startEnergy": 210,
+      "passiveEnergyRate": 5.2,
+      "baseLives": 3,
+      "rewardSoul": 175,
+      "firstClearBonus": 110,
+      "unlockUnit": null,
+      "enemyHpMult": 1.75,
+      "enemyAtkMult": 1.3,
+      "purifyRewardWaves": [2, 4],
+      "tiles": [
+        { "row": 0, "col": 5, "type": "blocked" },
+        { "row": 4, "col": 5, "type": "blocked" },
+        { "row": 1, "col": 3, "type": "atk_boost" },
+        { "row": 3, "col": 3, "type": "atk_boost" }
+      ],
+      "waves": [
+        {
+          "name": "第 1 波 · 鬼火试探",
+          "spawns": [
+            { "time": 9.5, "row": 1, "enemyId": "lantern_imp" },
+            { "time": 16.5, "row": 3, "enemyId": "lantern_imp" },
+            { "time": 23.0, "row": 1, "enemyId": "fox_mage" },
+            { "time": 29.0, "row": 3, "enemyId": "shield_oni" },
+            { "time": 33.5, "row": 3, "enemyId": "fox_mage" }
+          ]
+        },
+        {
+          "name": "第 2 波 · 前后夹击",
+          "spawns": [
+            { "time": 2.5, "row": 2, "enemyId": "shield_oni" },
+            { "time": 5.5, "row": 2, "enemyId": "fox_mage" },
+            { "time": 9.0, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 12.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 15.5, "row": 1, "enemyId": "fox_mage" },
+            { "time": 18.5, "row": 3, "enemyId": "fox_mage" },
+            { "time": 21.5, "row": 2, "enemyId": "lantern_imp" }
+          ]
+        },
+        {
+          "name": "第 3 波 · 盾狐联防",
+          "spawns": [
+            { "time": 2.5, "row": 1, "enemyId": "shield_oni" },
+            { "time": 5.0, "row": 1, "enemyId": "fox_mage" },
+            { "time": 8.0, "row": 3, "enemyId": "shield_oni" },
+            { "time": 10.5, "row": 3, "enemyId": "fox_mage" },
+            { "time": 13.5, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 16.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 18.5, "row": 2, "enemyId": "fox_mage" },
+            { "time": 21.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 23.0, "row": 1, "enemyId": "fox_mage" }
+          ]
+        },
+        {
+          "name": "第 4 波 · 妖火压境",
+          "spawns": [
+            { "time": 2.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 3.8, "row": 1, "enemyId": "shield_oni" },
+            { "time": 5.6, "row": 2, "enemyId": "fox_mage" },
+            { "time": 7.4, "row": 1, "enemyId": "fox_mage" },
+            { "time": 9.2, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 11.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 12.8, "row": 3, "enemyId": "shield_oni" },
+            { "time": 14.6, "row": 0, "enemyId": "fox_mage" },
+            { "time": 16.4, "row": 3, "enemyId": "fox_mage" },
+            { "time": 18.2, "row": 4, "enemyId": "fox_mage" },
+            { "time": 20.0, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 21.8, "row": 1, "enemyId": "shield_oni" },
+            { "time": 23.6, "row": 3, "enemyId": "kamaitachi" }
+          ]
+        },
+        {
+          "name": "第 5 波 · 狐阵总攻",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.4, "row": 3, "enemyId": "shield_oni" },
+            { "time": 4.9, "row": 1, "enemyId": "fox_mage" },
+            { "time": 6.3, "row": 3, "enemyId": "fox_mage" },
+            { "time": 7.8, "row": 2, "enemyId": "shield_oni" },
+            { "time": 9.3, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 10.7, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 12.2, "row": 2, "enemyId": "fox_mage" },
+            { "time": 13.7, "row": 0, "enemyId": "fox_mage" },
+            { "time": 15.1, "row": 4, "enemyId": "fox_mage" },
+            { "time": 16.6, "row": 1, "enemyId": "shield_oni" },
+            { "time": 18.0, "row": 3, "enemyId": "shield_oni" },
+            { "time": 19.5, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 21.0, "row": 1, "enemyId": "fox_mage" },
+            { "time": 22.4, "row": 3, "enemyId": "fox_mage" },
+            { "time": 23.9, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 25.3, "row": 4, "enemyId": "fox_mage" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "第五幕 · 百鬼涌潮",
+      "subtitle": "爽感爆发：影傀儡分裂狂潮与灵纹加成清屏",
+      "startEnergy": 230,
+      "passiveEnergyRate": 5.8,
+      "baseLives": 3,
+      "rewardSoul": 210,
+      "firstClearBonus": 130,
+      "unlockUnit": null,
+      "enemyHpMult": 2.15,
+      "enemyAtkMult": 1.4,
+      "purifyRewardWaves": [3, 5],
+      "tiles": [
+        { "row": 1, "col": 2, "type": "atk_boost" },
+        { "row": 2, "col": 2, "type": "atk_boost" },
+        { "row": 3, "col": 2, "type": "atk_boost" }
+      ],
+      "waves": [
+        {
+          "name": "第 1 波 · 影偶初现",
+          "spawns": [
+            { "time": 9.0, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 15.5, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 22.0, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 28.0, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 33.0, "row": 2, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 2 波 · 分裂浪潮",
+          "spawns": [
+            { "time": 2.5, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 5.5, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 8.5, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 12.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 15.0, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 18.0, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 20.5, "row": 1, "enemyId": "kamaitachi" }
+          ]
+        },
+        {
+          "name": "第 3 波 · 影火交锋",
+          "spawns": [
+            { "time": 2.5, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 5.0, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 7.5, "row": 2, "enemyId": "shield_oni" },
+            { "time": 10.0, "row": 1, "enemyId": "fox_mage" },
+            { "time": 12.5, "row": 3, "enemyId": "fox_mage" },
+            { "time": 15.0, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 17.5, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 19.5, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 22.0, "row": 2, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 4 波 · 幽影合围",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.6, "row": 3, "enemyId": "shield_oni" },
+            { "time": 5.4, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 7.0, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 8.6, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 10.4, "row": 1, "enemyId": "fox_mage" },
+            { "time": 12.0, "row": 3, "enemyId": "fox_mage" },
+            { "time": 13.8, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 15.4, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 17.2, "row": 2, "enemyId": "shield_oni" },
+            { "time": 18.8, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 20.4, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 22.2, "row": 2, "enemyId": "fox_mage" },
+            { "time": 23.8, "row": 0, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 5 波 · 暗影狂潮",
+          "spawns": [
+            { "time": 2.0, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 3.4, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 4.8, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 6.4, "row": 1, "enemyId": "shield_oni" },
+            { "time": 7.8, "row": 3, "enemyId": "shield_oni" },
+            { "time": 9.4, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 10.8, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 12.2, "row": 1, "enemyId": "fox_mage" },
+            { "time": 13.6, "row": 3, "enemyId": "fox_mage" },
+            { "time": 15.0, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 16.4, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 17.8, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 19.2, "row": 2, "enemyId": "shield_oni" },
+            { "time": 20.6, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 22.0, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 23.4, "row": 0, "enemyId": "fox_mage" },
+            { "time": 24.8, "row": 2, "enemyId": "fox_mage" }
+          ]
+        },
+        {
+          "name": "第 6 波 · 五路逼压",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.2, "row": 2, "enemyId": "shield_oni" },
+            { "time": 4.4, "row": 3, "enemyId": "shield_oni" },
+            { "time": 5.6, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 6.8, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 8.0, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 9.2, "row": 1, "enemyId": "fox_mage" },
+            { "time": 10.4, "row": 3, "enemyId": "fox_mage" },
+            { "time": 11.6, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 12.8, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 14.0, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 15.2, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 16.4, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 17.6, "row": 0, "enemyId": "shield_oni" },
+            { "time": 18.8, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 20.0, "row": 2, "enemyId": "fox_mage" },
+            { "time": 21.2, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 22.4, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 23.6, "row": 0, "enemyId": "fox_mage" },
+            { "time": 24.8, "row": 2, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 7 波 · 暗影决堤",
+          "spawns": [
+            { "time": 2.0, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 3.0, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 4.0, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 5.1, "row": 1, "enemyId": "shield_oni" },
+            { "time": 6.1, "row": 3, "enemyId": "shield_oni" },
+            { "time": 7.2, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 8.2, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 9.3, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 10.3, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 11.4, "row": 2, "enemyId": "fox_mage" },
+            { "time": 12.4, "row": 0, "enemyId": "fox_mage" },
+            { "time": 13.5, "row": 4, "enemyId": "fox_mage" },
+            { "time": 14.5, "row": 2, "enemyId": "shield_oni" },
+            { "time": 15.6, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 16.6, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 17.7, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 18.7, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 19.8, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 20.8, "row": 1, "enemyId": "fox_mage" },
+            { "time": 21.9, "row": 3, "enemyId": "fox_mage" },
+            { "time": 22.9, "row": 0, "enemyId": "shield_oni" },
+            { "time": 24.0, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 25.0, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 26.1, "row": 3, "enemyId": "shadow_puppet" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "终章 · 界守之名",
+      "subtitle": "最终决战：率无限式神军团击溃鬼王，开启无尽百鬼",
+      "startEnergy": 260,
+      "passiveEnergyRate": 6.2,
+      "baseLives": 3,
+      "rewardSoul": 300,
+      "firstClearBonus": 200,
+      "unlockUnit": null,
+      "enemyHpMult": 2.6,
+      "enemyAtkMult": 1.5,
+      "purifyRewardWaves": [3, 6, 9],
+      "tiles": [
+        { "row": 1, "col": 2, "type": "atk_boost" },
+        { "row": 2, "col": 3, "type": "atk_boost" },
+        { "row": 3, "col": 2, "type": "atk_boost" },
+        { "row": 0, "col": 4, "type": "blocked" },
+        { "row": 4, "col": 4, "type": "blocked" }
+      ],
+      "waves": [
+        {
+          "name": "第 1 波 · 百鬼仪仗",
+          "spawns": [
+            { "time": 9.0, "row": 2, "enemyId": "lantern_imp" },
+            { "time": 15.5, "row": 1, "enemyId": "shield_oni" },
+            { "time": 22.0, "row": 3, "enemyId": "shield_oni" },
+            { "time": 28.5, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 33.5, "row": 1, "enemyId": "fox_mage" },
+            { "time": 37.0, "row": 3, "enemyId": "fox_mage" }
+          ]
+        },
+        {
+          "name": "第 2 波 · 夜行先驱",
+          "spawns": [
+            { "time": 2.5, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 4.5, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 7.5, "row": 2, "enemyId": "shield_oni" },
+            { "time": 10.0, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 12.5, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 15.5, "row": 2, "enemyId": "fox_mage" },
+            { "time": 18.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 20.5, "row": 3, "enemyId": "fox_mage" }
+          ]
+        },
+        {
+          "name": "第 3 波 · 疾风铁骑",
+          "spawns": [
+            { "time": 2.5, "row": 1, "enemyId": "shield_oni" },
+            { "time": 4.5, "row": 3, "enemyId": "shield_oni" },
+            { "time": 7.0, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 9.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 11.5, "row": 2, "enemyId": "shield_oni" },
+            { "time": 14.0, "row": 1, "enemyId": "fox_mage" },
+            { "time": 16.0, "row": 3, "enemyId": "fox_mage" },
+            { "time": 18.5, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 20.5, "row": 0, "enemyId": "kamaitachi" }
+          ]
+        },
+        {
+          "name": "第 4 波 · 妖火重阵",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.6, "row": 2, "enemyId": "shield_oni" },
+            { "time": 5.2, "row": 3, "enemyId": "shield_oni" },
+            { "time": 6.8, "row": 1, "enemyId": "fox_mage" },
+            { "time": 8.4, "row": 2, "enemyId": "fox_mage" },
+            { "time": 10.0, "row": 3, "enemyId": "fox_mage" },
+            { "time": 11.6, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 13.2, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 14.8, "row": 0, "enemyId": "fox_mage" },
+            { "time": 16.4, "row": 4, "enemyId": "fox_mage" },
+            { "time": 18.0, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 19.6, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 21.2, "row": 3, "enemyId": "shield_oni" },
+            { "time": 22.8, "row": 0, "enemyId": "kamaitachi" }
+          ]
+        },
+        {
+          "name": "第 5 波 · 幽影奔袭",
+          "spawns": [
+            { "time": 2.0, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 3.4, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 4.8, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 6.3, "row": 1, "enemyId": "shield_oni" },
+            { "time": 7.7, "row": 3, "enemyId": "shield_oni" },
+            { "time": 9.2, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 10.6, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 12.1, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 13.5, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 15.0, "row": 2, "enemyId": "fox_mage" },
+            { "time": 16.4, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 17.9, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 19.3, "row": 2, "enemyId": "shield_oni" },
+            { "time": 20.8, "row": 0, "enemyId": "fox_mage" },
+            { "time": 22.2, "row": 4, "enemyId": "fox_mage" },
+            { "time": 23.7, "row": 2, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 6 波 · 蚀月压境",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.3, "row": 3, "enemyId": "shield_oni" },
+            { "time": 4.6, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 5.9, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 7.2, "row": 1, "enemyId": "fox_mage" },
+            { "time": 8.5, "row": 3, "enemyId": "fox_mage" },
+            { "time": 9.8, "row": 2, "enemyId": "shield_oni" },
+            { "time": 11.1, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 12.4, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 13.7, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 15.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 16.3, "row": 3, "enemyId": "shield_oni" },
+            { "time": 17.6, "row": 2, "enemyId": "fox_mage" },
+            { "time": 18.9, "row": 0, "enemyId": "fox_mage" },
+            { "time": 20.2, "row": 4, "enemyId": "fox_mage" },
+            { "time": 21.5, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 22.8, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 24.1, "row": 2, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 7 波 · 百鬼狂澜",
+          "spawns": [
+            { "time": 2.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 3.2, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 4.4, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 5.6, "row": 1, "enemyId": "shield_oni" },
+            { "time": 6.8, "row": 3, "enemyId": "shield_oni" },
+            { "time": 8.0, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 9.2, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 10.4, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 11.6, "row": 1, "enemyId": "fox_mage" },
+            { "time": 12.8, "row": 3, "enemyId": "fox_mage" },
+            { "time": 14.0, "row": 2, "enemyId": "fox_mage" },
+            { "time": 15.2, "row": 0, "enemyId": "shield_oni" },
+            { "time": 16.4, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 17.6, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 18.8, "row": 4, "enemyId": "fox_mage" },
+            { "time": 20.0, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 21.2, "row": 0, "enemyId": "fox_mage" },
+            { "time": 22.4, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 23.6, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 24.8, "row": 4, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 8 波 · 鬼域合流",
+          "spawns": [
+            { "time": 2.0, "row": 0, "enemyId": "shield_oni" },
+            { "time": 3.1, "row": 2, "enemyId": "shield_oni" },
+            { "time": 4.2, "row": 4, "enemyId": "shield_oni" },
+            { "time": 5.3, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 6.4, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 7.5, "row": 0, "enemyId": "fox_mage" },
+            { "time": 8.6, "row": 2, "enemyId": "fox_mage" },
+            { "time": 9.7, "row": 4, "enemyId": "fox_mage" },
+            { "time": 10.8, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 11.9, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 13.0, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 14.1, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 15.2, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 16.3, "row": 1, "enemyId": "shield_oni" },
+            { "time": 17.4, "row": 3, "enemyId": "shield_oni" },
+            { "time": 18.5, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 19.6, "row": 2, "enemyId": "fox_mage" },
+            { "time": 20.7, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 21.8, "row": 1, "enemyId": "fox_mage" },
+            { "time": 22.9, "row": 3, "enemyId": "fox_mage" },
+            { "time": 24.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 25.1, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 26.2, "row": 4, "enemyId": "shadow_puppet" }
+          ]
+        },
+        {
+          "name": "第 9 波 · 鬼王亲卫",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 4.0, "row": 3, "enemyId": "shield_oni" },
+            { "time": 5.0, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 6.0, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 7.0, "row": 1, "enemyId": "fox_mage" },
+            { "time": 8.0, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 9.0, "row": 3, "enemyId": "fox_mage" },
+            { "time": 10.0, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 11.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 12.0, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 13.0, "row": 2, "enemyId": "fox_mage" },
+            { "time": 14.0, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 15.0, "row": 0, "enemyId": "shield_oni" },
+            { "time": 16.0, "row": 4, "enemyId": "shield_oni" },
+            { "time": 17.0, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 18.0, "row": 2, "enemyId": "kamaitachi" },
+            { "time": 19.0, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 20.0, "row": 0, "enemyId": "fox_mage" },
+            { "time": 21.0, "row": 4, "enemyId": "fox_mage" },
+            { "time": 22.0, "row": 2, "enemyId": "shield_oni" },
+            { "time": 23.0, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 24.0, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 25.0, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 26.0, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 27.0, "row": 2, "enemyId": "fox_mage" }
+          ]
+        },
+        {
+          "name": "第 10 波 · 鬼王降临",
+          "spawns": [
+            { "time": 2.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 3.1, "row": 3, "enemyId": "shield_oni" },
+            { "time": 4.2, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 5.3, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 6.4, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 7.5, "row": 1, "enemyId": "fox_mage" },
+            { "time": 8.6, "row": 3, "enemyId": "fox_mage" },
+            { "time": 9.7, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 10.8, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 11.9, "row": 2, "enemyId": "shield_oni" },
+            { "time": 13.0, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 14.1, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 15.2, "row": 0, "enemyId": "shield_oni" },
+            { "time": 16.3, "row": 4, "enemyId": "shield_oni" },
+            { "time": 17.4, "row": 2, "enemyId": "fox_mage" },
+            { "time": 18.5, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 19.6, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 20.7, "row": 0, "enemyId": "fox_mage" },
+            { "time": 23.5, "row": 2, "enemyId": "boss_shuten" },
+            { "time": 26.0, "row": 1, "enemyId": "shield_oni" },
+            { "time": 27.2, "row": 3, "enemyId": "shield_oni" },
+            { "time": 28.4, "row": 0, "enemyId": "shadow_puppet" },
+            { "time": 29.6, "row": 4, "enemyId": "shadow_puppet" },
+            { "time": 30.8, "row": 2, "enemyId": "shadow_puppet" },
+            { "time": 32.0, "row": 1, "enemyId": "fox_mage" },
+            { "time": 33.2, "row": 3, "enemyId": "fox_mage" },
+            { "time": 34.4, "row": 0, "enemyId": "kamaitachi" },
+            { "time": 35.6, "row": 4, "enemyId": "kamaitachi" },
+            { "time": 36.8, "row": 2, "enemyId": "shield_oni" },
+            { "time": 38.0, "row": 1, "enemyId": "shadow_puppet" },
+            { "time": 39.2, "row": 3, "enemyId": "shadow_puppet" },
+            { "time": 40.4, "row": 0, "enemyId": "shield_oni" },
+            { "time": 41.6, "row": 4, "enemyId": "shield_oni" },
+            { "time": 42.8, "row": 2, "enemyId": "fox_mage" },
+            { "time": 44.0, "row": 1, "enemyId": "kamaitachi" },
+            { "time": 45.2, "row": 3, "enemyId": "kamaitachi" },
+            { "time": 46.4, "row": 4, "enemyId": "fox_mage" }
+          ]
+        }
+      ]
+    }
+  ]
+}
